@@ -23,6 +23,18 @@ export const HOME_PAGE_QUERY = defineQuery(`
     contactLabel,
     resumeLabel,
     demoReel{heading, url, cover},
-    voiceoverReel{heading, "audioUrl": audio.asset->url}
+    voiceoverReel{heading, url, cover},
+    gallery{
+      heading,
+      photos[]{
+        _key,
+        alt,
+        asset,
+        crop,
+        hotspot,
+        "aspectRatio": asset->metadata.dimensions.aspectRatio,
+        "preview": asset->metadata.lqip
+      }
+    }
   }
 `);

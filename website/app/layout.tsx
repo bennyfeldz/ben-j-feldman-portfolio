@@ -7,7 +7,7 @@ import "./globals.css";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getReels } from "@/lib/reels";
+import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, plainText, SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
@@ -33,9 +33,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   ]);
   const isDraftMode = (await draftMode()).isEnabled;
   const name = plainText(home?.name) ?? DEFAULT_NAME;
-  const { demo, voiceover } = getReels(home);
-  const links = [demo, voiceover]
-    .filter((reel) => reel !== null)
+  const { demo, voiceover, gallery } = getSections(home);
+  const links = [demo, voiceover, gallery]
+    .filter((section) => section !== null)
     .map(({ id, heading }) => ({ href: `/#${id}`, label: plainText(heading) ?? heading }));
 
   return (

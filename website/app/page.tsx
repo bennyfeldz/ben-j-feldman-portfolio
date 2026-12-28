@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
-import Image from "next/image";
 import { createDataAttribute } from "next-sanity";
 
 import { Headshot } from "@/components/headshot";
 import { JsonLd } from "@/components/json-ld";
+import { PageSection } from "@/components/page-section";
+import { PhotoGallery } from "@/components/photo-gallery";
 import { ReelSection } from "@/components/reel-section";
-import { VideoPlayer } from "@/components/video-player";
-import { getReels } from "@/lib/reels";
 import { profileSchema } from "@/lib/schema";
+import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
 import { dataset, projectId, studioUrl } from "@/sanity/env";
-import { urlForImage } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
@@ -65,7 +64,7 @@ export default async function Home() {
   const headshot = home?.headshot?.asset ? home.headshot : null;
   const email = plainText(settings?.email);
   const resumeUrl = plainText(settings?.resumeUrl);
-  const { demo, voiceover } = getReels(home);
+  const { demo, voiceover, gallery } = getSections(home);
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-6 sm:px-10">
@@ -116,41 +115,21 @@ export default async function Home() {
         </div>
       </div>
 
-      {(demo || voiceover) && (
+      {(demo || voiceover || gallery) && (
         <div className="mt-20 mb-12 grid gap-20 lg:gap-28">
-          {demo && (
-            <ReelSection
-              id={demo.id}
-              heading={demo.heading}
-              editTarget={isDraftMode ? editTarget("demoReel") : undefined}
-            >
-              <VideoPlayer title={plainText(demo.heading) ?? demo.heading} embedUrl={demo.embedUrl}>
-                {demo.cover && (
-                  <Image
-                    src={urlForImage(demo.cover).width(1600).height(900).fit("crop").url()}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 56rem, 100vw"
-                    className="object-cover"
-                  />
-                )}
-              </VideoPlayer>
-            </ReelSection>
-          )}
+          {demo && <ReelSection {...demo} editTarget={isDraftMode ? editTarget("demoReel") : undefined} />}
           {voiceover && (
-            <ReelSection
-              id={voiceover.id}
-              heading={voiceover.heading}
-              editTarget={isDraftMode ? editTarget("voiceoverReel") : undefined}
+            <ReelSection {...voiceover} editTarget={isDraftMode ? editTarget("voiceoverReel") : undefined} />
+          )}
+          {gallery && (
+            <PageSection
+              id={gallery.id}
+              heading={gallery.heading}
+              editTarget={isDraftMode ? editTarget("gallery") : undefined}
+              isWide
             >
-              <audio
-                src={voiceover.audioUrl}
-                controls
-                preload="metadata"
-                aria-labelledby={`${voiceover.id}-heading`}
-                className="w-full"
-              />
-            </ReelSection>
+              <PhotoGallery photos={gallery.photos} />
+            </PageSection>
           )}
         </div>
       )}

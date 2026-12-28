@@ -14,10 +14,10 @@ You can also find everything in a list under **All content**:
 
 | Page              | What's there                                                  |
 | ----------------- | ------------------------------------------------------------- |
-| Home page         | Name, headshot, tagline, intro, button text and reels         |
+| Home page         | Name, headshot, tagline, intro, button text, reels and photos |
 | Contact and links | Email, resume, social links, and how the site looks on Google |
 
-Buttons, reels and social links appear once they're filled in.
+Buttons, reels, photos and social links appear once they're filled in.
 
 ## Running It Locally
 

@@ -1,7 +1,33 @@
 import { HomeIcon } from "@sanity/icons/Home";
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 import { videoEmbedUrl } from "../../website/lib/video";
+
+const videoReel = (name: string, title: string) =>
+  defineField({
+    name,
+    title,
+    type: "object",
+    options: { collapsible: true },
+    fields: [
+      defineField({
+        name: "url",
+        title: "Video link",
+        type: "url",
+        description: "Hidden until you add a YouTube or Vimeo link.",
+        validation: (rule) =>
+          rule.custom((url) => !url || videoEmbedUrl(url) !== null || "Use a link to a single YouTube or Vimeo video."),
+      }),
+      defineField({
+        name: "cover",
+        title: "Cover photo",
+        type: "image",
+        description: "Defaults to a solid color.",
+        options: { hotspot: true },
+      }),
+      defineField({ name: "heading", title: "Heading", type: "string", placeholder: title }),
+    ],
+  });
 
 export const homePage = defineType({
   name: "homePage",
@@ -51,46 +77,38 @@ export const homePage = defineType({
       description: "Hidden until you upload a resume in Contact and links.",
       initialValue: "View resume",
     }),
+    videoReel("demoReel", "Demo reel"),
+    videoReel("voiceoverReel", "Voiceover reel"),
     defineField({
-      name: "demoReel",
-      title: "Demo reel",
+      name: "gallery",
+      title: "Photo gallery",
       type: "object",
       options: { collapsible: true },
       fields: [
         defineField({
-          name: "url",
-          title: "Video link",
-          type: "url",
-          description: "Hidden until you add a YouTube or Vimeo link.",
-          validation: (rule) =>
-            rule.custom(
-              (url) => !url || videoEmbedUrl(url) !== null || "Use a link to a single YouTube or Vimeo video."
-            ),
+          name: "photos",
+          title: "Photos",
+          type: "array",
+          description: "Hidden until you add some. You can drop in several at once.",
+          options: { layout: "grid" },
+          of: [
+            defineArrayMember({
+              name: "photo",
+              title: "Photo",
+              type: "image",
+              options: { hotspot: true },
+              fields: [
+                defineField({
+                  name: "alt",
+                  title: "What's in the photo",
+                  type: "string",
+                  description: "Read aloud to visitors who can't see it.",
+                }),
+              ],
+            }),
+          ],
         }),
-        defineField({
-          name: "cover",
-          title: "Cover photo",
-          type: "image",
-          description: "Defaults to a solid color.",
-          options: { hotspot: true },
-        }),
-        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Demo reel" }),
-      ],
-    }),
-    defineField({
-      name: "voiceoverReel",
-      title: "Voiceover reel",
-      type: "object",
-      options: { collapsible: true },
-      fields: [
-        defineField({
-          name: "audio",
-          title: "Audio file",
-          type: "file",
-          description: "Hidden until you add one. MP3 works best.",
-          options: { accept: "audio/*" },
-        }),
-        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Voiceover reel" }),
+        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Photos" }),
       ],
     }),
   ],

@@ -8,13 +8,13 @@ type Props = { name: string; links: { href: string; label: string }[] };
 /** Initials linking home, page links, and the light and dark switch. */
 export function SiteHeader({ name, links }: Props) {
   return (
-    <header className="mx-auto flex w-full max-w-7xl items-center gap-x-5 px-6 py-6 sm:px-10">
+    <header className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-6 py-6 sm:px-10">
       <Link href="/" aria-label={`${name}, home page`} className="mr-auto font-display text-4xl leading-none">
         {initials(name)}
       </Link>
       {links.length > 0 && (
-        <nav aria-label="Main">
-          <ul className="flex flex-wrap justify-end gap-x-5 sm:gap-x-8">
+        <nav aria-label="Main" className="order-last w-full sm:order-none sm:w-auto">
+          <ul className="flex flex-wrap gap-x-5 sm:justify-end sm:gap-x-8">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <Link
