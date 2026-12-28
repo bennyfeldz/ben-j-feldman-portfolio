@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Every colour on the site is set here. Dark mode swaps the page and the block behind the headshot. */
+:root {
+  color-scheme: light;
+  --page: #b9d6f2;
+  --block: #061a40;
+  --ink: #061a40;
+  --soft-ink: #003559;
+  --action: #0353a4;
+  --action-hover: #061a40;
+  --on-action: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #061a40;
+  --block: #b9d6f2;
+  --ink: #ffffff;
+  --soft-ink: #b9d6f2;
+  --action: #b9d6f2;
+  --action-hover: #ffffff;
+  --on-action: #061a40;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-block: var(--block);
+  --color-ink: var(--ink);
+  --color-soft-ink: var(--soft-ink);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--page);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 3px;
+  }
+}
+
+@utility theme-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 400ms ease;
+  }
+}

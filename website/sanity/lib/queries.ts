@@ -1,0 +1,26 @@
+import { defineQuery } from "next-sanity";
+
+export const SITE_SETTINGS_QUERY = defineQuery(`
+  *[_type == "siteSettings"][0]{
+    _updatedAt,
+    email,
+    "resumeUrl": resume.asset->url,
+    socialLinks[]{_key, label, url},
+    searchTitle,
+    searchDescription,
+    shareImage
+  }
+`);
+
+export const HOME_PAGE_QUERY = defineQuery(`
+  *[_type == "homePage"][0]{
+    _updatedAt,
+    name,
+    headshot,
+    "headshotPreview": headshot.asset->metadata.lqip,
+    tagline,
+    intro,
+    contactLabel,
+    resumeLabel
+  }
+`);

@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { Hanken_Grotesk, Marcellus } from "next/font/google";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
+
+import "./globals.css";
+
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { DEFAULT_NAME, plainText, SITE_URL } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
+import { sanityFetch, SanityLive } from "@/sanity/lib/live";
+import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
+
+const marcellus = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-marcellus" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { data: home } = await sanityFetch({ query: HOME_PAGE_QUERY, stega: false });
+  const name = plainText(home?.name) ?? DEFAULT_NAME;
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: name, template: `%s | ${name}` },
+  };
+}
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const [{ data: settings }, { data: home }] = await Promise.all([
+    sanityFetch({ query: SITE_SETTINGS_QUERY }),
+    sanityFetch({ query: HOME_PAGE_QUERY }),
+  ]);
+  const isDraftMode = (await draftMode()).isEnabled;
+  const name = plainText(home?.name) ?? DEFAULT_NAME;
+
+  return (
+    <html lang="en" className={`${marcellus.variable} ${hanken.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="flex min-h-svh flex-col font-sans theme-fade">
+        <SiteHeader name={name} />
+        {children}
+        <SiteFooter name={name} socialLinks={settings?.socialLinks} />
+
+        <SanityLive />
+        {isDraftMode && <VisualEditing />}
+      </body>
+    </html>
+  );
+}

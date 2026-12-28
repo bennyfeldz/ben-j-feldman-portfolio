@@ -1,0 +1,35 @@
+{
+  "name": "ben-feldman-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --recursive dev",
+    "dev:web": "pnpm --filter website dev",
+    "dev:studio": "pnpm --filter studio dev",
+    "build": "pnpm --filter website build",
+    "build:studio": "pnpm --filter studio build",
+    "start": "pnpm --filter website start",
+    "deploy:studio": "pnpm --filter studio exec sanity deploy",
+    "typecheck": "pnpm --recursive typecheck",
+    "lint": "pnpm --recursive lint",
+    "lint:fix": "pnpm --recursive lint:fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "typegen": "pnpm --filter studio typegen"
+  },
+  "packageManager": "pnpm@11.20.0",
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.5",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@typescript-eslint/eslint-plugin": "^8.65.0",
+    "@typescript-eslint/parser": "^8.65.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.6",
+    "prettier": "^3.9.6",
+    "prettier-plugin-sort-json": "^4.2.0",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}
