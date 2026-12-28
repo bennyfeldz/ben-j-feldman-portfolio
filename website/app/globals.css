@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Every colour on the site is set here. Dark mode swaps the page and the block behind the headshot. */
+/* Site colors, for light and dark mode. */
 :root {
   color-scheme: light;
   --page: #b9d6f2;

@@ -9,7 +9,7 @@ export default defineCliConfig({
   },
   typegen: {
     enabled: false,
-    // Listed explicitly rather than `**/*` so typegen doesn't crawl node_modules and .next
+    // Folders that contain Sanity queries.
     path: ["../website/app/**/*.{ts,tsx}", "../website/components/**/*.{ts,tsx}", "../website/sanity/**/*.{ts,tsx}"],
     schema: "schema.json",
     generates: "../website/sanity.types.ts",

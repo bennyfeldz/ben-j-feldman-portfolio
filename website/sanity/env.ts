@@ -15,5 +15,5 @@ export const dataset = assertValue(
 
 export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2026-08-01";
 
-/** Where the standalone Studio lives, for click-to-edit links. */
+/** The Studio's address, used for click-to-edit links. */
 export const studioUrl = process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "http://localhost:3333";

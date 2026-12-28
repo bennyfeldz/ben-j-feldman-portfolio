@@ -3,9 +3,7 @@ import { baseConfig } from "../eslint.base.mjs";
 export default [
   ...baseConfig,
   {
-    // `import/extensions` needs telling that `./structure` resolves to a .ts
-    // file. The website gets this from `eslint-config-next`; the Studio has no
-    // equivalent.
+    // Lets imports leave off the .ts extension.
     settings: {
       "import/resolver": {
         node: {

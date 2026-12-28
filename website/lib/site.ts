@@ -10,10 +10,10 @@ export const DEFAULT_TAGLINE = "Actor and voiceover artist";
 const SHARE_WIDTH = 1200;
 const SHARE_HEIGHT = 630;
 
-/** Text from the CMS without click-to-edit markers, for places visitors don't see. */
+/** Sanity text with the hidden click-to-edit markers removed. */
 export const plainText = (value?: string | null) => (value ? stegaClean(value).trim() || undefined : undefined);
 
-/** "Ben J. Feldman" becomes "BJF". A name that is already initials stays as it is. */
+/** Turns "Ben J. Feldman" into "BJF". Initials are returned unchanged. */
 export function initials(name: string) {
   if (/^[A-Z]{2,4}$/.test(name)) return name;
   return name

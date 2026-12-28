@@ -1,6 +1,6 @@
 export const THEME_KEY = "theme";
 
-/** Runs before the page paints, so visitors never see a flash of the wrong theme. */
+/** Sets the theme before the page first appears. */
 export const THEME_SCRIPT = `(() => {
   const system = matchMedia("(prefers-color-scheme: dark)");
   const apply = () => {

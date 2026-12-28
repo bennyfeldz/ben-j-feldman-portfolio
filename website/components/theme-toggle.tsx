@@ -9,7 +9,7 @@ function toggleTheme() {
   try {
     localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
   } catch {
-    // Storage can be blocked. The theme still changes for this visit.
+    // Storage is blocked, so the choice lasts for this visit only.
   }
 }
 

@@ -37,7 +37,7 @@ const BUTTON =
 const PRIMARY = "border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover";
 const SECONDARY = "border-ink text-ink hover:bg-ink hover:text-page";
 
-/** Makes something without text of its own clickable in the Studio preview. */
+/** Marks a field as click-to-edit in the Studio preview. */
 const editTarget = (path: string) =>
   createDataAttribute({
     baseUrl: studioUrl,

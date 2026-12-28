@@ -10,7 +10,7 @@ const SINGLETONS: Singleton[] = [
   { type: "siteSettings", title: "Contact and links", icon: CogIcon },
 ];
 
-/** Whether a document type has exactly one document, which can be edited but not duplicated or deleted. */
+/** Whether a document type has only one document. */
 export const isSingleton = (type: string) => SINGLETONS.some((singleton) => singleton.type === type);
 
 /** The Studio sidebar. */

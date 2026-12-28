@@ -13,7 +13,7 @@ type ProfileInput = {
   socialLinks?: { url?: string | null }[] | null;
 };
 
-/** Structured data that tells search engines whose site this is. */
+/** Structured data describing the site and its owner. */
 export function profileSchema({ name, jobTitle, description, headshot, socialLinks }: ProfileInput) {
   const fullName = plainText(name) ?? DEFAULT_NAME;
   const sameAs = (socialLinks ?? []).flatMap(({ url }) => plainText(url) ?? []);
