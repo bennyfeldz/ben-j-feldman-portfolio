@@ -92,6 +92,25 @@ export type HomePage = {
   intro?: string;
   contactLabel?: string;
   resumeLabel?: string;
+  demoReel?: {
+    url?: string;
+    cover?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    heading?: string;
+  };
+  voiceoverReel?: {
+    audio?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    heading?: string;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -239,7 +258,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel  }
+// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, "audioUrl": audio.asset->url}  }
 export type HOME_PAGE_QUERY_RESULT = {
   _updatedAt: string;
   name: string | null;
@@ -255,13 +274,28 @@ export type HOME_PAGE_QUERY_RESULT = {
   intro: string | null;
   contactLabel: string | null;
   resumeLabel: string | null;
+  demoReel: {
+    heading: string | null;
+    url: string | null;
+    cover: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+  } | null;
+  voiceoverReel: {
+    heading: string | null;
+    audioUrl: string | null;
+  } | null;
 } | null;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage\n  }\n': SITE_SETTINGS_QUERY_RESULT;
-    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, "audioUrl": audio.asset->url}\n  }\n': HOME_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

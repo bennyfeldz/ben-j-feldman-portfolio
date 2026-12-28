@@ -1,6 +1,8 @@
 import { HomeIcon } from "@sanity/icons/Home";
 import { defineField, defineType } from "sanity";
 
+import { videoEmbedUrl } from "../../website/lib/video";
+
 export const homePage = defineType({
   name: "homePage",
   title: "Home page",
@@ -48,6 +50,48 @@ export const homePage = defineType({
       type: "string",
       description: "Hidden until you upload a resume in Contact and links.",
       initialValue: "View resume",
+    }),
+    defineField({
+      name: "demoReel",
+      title: "Demo reel",
+      type: "object",
+      options: { collapsible: true },
+      fields: [
+        defineField({
+          name: "url",
+          title: "Video link",
+          type: "url",
+          description: "Hidden until you add a YouTube or Vimeo link.",
+          validation: (rule) =>
+            rule.custom(
+              (url) => !url || videoEmbedUrl(url) !== null || "Use a link to a single YouTube or Vimeo video."
+            ),
+        }),
+        defineField({
+          name: "cover",
+          title: "Cover photo",
+          type: "image",
+          description: "Defaults to a solid color.",
+          options: { hotspot: true },
+        }),
+        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Demo reel" }),
+      ],
+    }),
+    defineField({
+      name: "voiceoverReel",
+      title: "Voiceover reel",
+      type: "object",
+      options: { collapsible: true },
+      fields: [
+        defineField({
+          name: "audio",
+          title: "Audio file",
+          type: "file",
+          description: "Hidden until you add one. MP3 works best.",
+          options: { accept: "audio/*" },
+        }),
+        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Voiceover reel" }),
+      ],
     }),
   ],
   preview: {

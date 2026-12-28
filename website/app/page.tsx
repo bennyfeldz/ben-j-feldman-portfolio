@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
+import Image from "next/image";
 import { createDataAttribute } from "next-sanity";
 
 import { Headshot } from "@/components/headshot";
 import { JsonLd } from "@/components/json-ld";
+import { ReelSection } from "@/components/reel-section";
+import { VideoPlayer } from "@/components/video-player";
+import { getReels } from "@/lib/reels";
 import { profileSchema } from "@/lib/schema";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
 import { dataset, projectId, studioUrl } from "@/sanity/env";
+import { urlForImage } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
@@ -60,9 +65,10 @@ export default async function Home() {
   const headshot = home?.headshot?.asset ? home.headshot : null;
   const email = plainText(settings?.email);
   const resumeUrl = plainText(settings?.resumeUrl);
+  const { demo, voiceover } = getReels(home);
 
   return (
-    <main className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-x-20 gap-y-14 px-6 py-6 sm:px-10 lg:grid-cols-[auto_minmax(0,1fr)] xl:gap-x-28">
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-6 sm:px-10">
       <JsonLd
         schema={profileSchema({
           name,
@@ -73,40 +79,81 @@ export default async function Home() {
         })}
       />
 
-      <Headshot
-        editTarget={isDraftMode ? editTarget("headshot") : undefined}
-        image={headshot}
-        preview={home?.headshotPreview}
-        name={plainText(name) ?? DEFAULT_NAME}
-      />
+      <div className="grid flex-1 items-center gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] xl:gap-x-28">
+        <Headshot
+          editTarget={isDraftMode ? editTarget("headshot") : undefined}
+          image={headshot}
+          preview={home?.headshotPreview}
+          name={plainText(name) ?? DEFAULT_NAME}
+        />
 
-      <div>
-        <h1
-          data-sanity={isDraftMode && !home?.name ? editTarget("name") : undefined}
-          className="font-display text-6xl leading-[0.95] tracking-tight text-balance sm:text-7xl xl:text-8xl"
-        >
-          {name}
-        </h1>
-        <p className="mt-6 text-2xl text-soft-ink sm:text-3xl">{tagline}</p>
-        {home?.intro && (
-          <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-pretty whitespace-pre-line">{home.intro}</p>
-        )}
+        <div>
+          <h1
+            data-sanity={isDraftMode && !home?.name ? editTarget("name") : undefined}
+            className="font-display text-6xl leading-[0.95] tracking-tight text-balance sm:text-7xl xl:text-8xl"
+          >
+            {name}
+          </h1>
+          <p className="mt-6 text-2xl text-soft-ink sm:text-3xl">{tagline}</p>
+          {home?.intro && (
+            <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-pretty whitespace-pre-line">{home.intro}</p>
+          )}
 
-        {(email || resumeUrl) && (
-          <div className="mt-10 flex flex-wrap gap-4">
-            {email && (
-              <a href={`mailto:${email}`} className={`${BUTTON} ${PRIMARY}`}>
-                {home?.contactLabel || "Email me"}
-              </a>
-            )}
-            {resumeUrl && (
-              <a href={resumeUrl} target="_blank" rel="noopener" className={`${BUTTON} ${SECONDARY}`}>
-                {home?.resumeLabel || "View resume"}
-              </a>
-            )}
-          </div>
-        )}
+          {(email || resumeUrl) && (
+            <div className="mt-10 flex flex-wrap gap-4">
+              {email && (
+                <a href={`mailto:${email}`} className={`${BUTTON} ${PRIMARY}`}>
+                  {home?.contactLabel || "Email me"}
+                </a>
+              )}
+              {resumeUrl && (
+                <a href={resumeUrl} target="_blank" rel="noopener" className={`${BUTTON} ${SECONDARY}`}>
+                  {home?.resumeLabel || "View resume"}
+                </a>
+              )}
+            </div>
+          )}
+        </div>
       </div>
+
+      {(demo || voiceover) && (
+        <div className="mt-20 mb-12 grid gap-20 lg:gap-28">
+          {demo && (
+            <ReelSection
+              id={demo.id}
+              heading={demo.heading}
+              editTarget={isDraftMode ? editTarget("demoReel") : undefined}
+            >
+              <VideoPlayer title={plainText(demo.heading) ?? demo.heading} embedUrl={demo.embedUrl}>
+                {demo.cover && (
+                  <Image
+                    src={urlForImage(demo.cover).width(1600).height(900).fit("crop").url()}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 56rem, 100vw"
+                    className="object-cover"
+                  />
+                )}
+              </VideoPlayer>
+            </ReelSection>
+          )}
+          {voiceover && (
+            <ReelSection
+              id={voiceover.id}
+              heading={voiceover.heading}
+              editTarget={isDraftMode ? editTarget("voiceoverReel") : undefined}
+            >
+              <audio
+                src={voiceover.audioUrl}
+                controls
+                preload="metadata"
+                aria-labelledby={`${voiceover.id}-heading`}
+                className="w-full"
+              />
+            </ReelSection>
+          )}
+        </div>
+      )}
     </main>
   );
 }

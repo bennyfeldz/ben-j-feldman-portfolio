@@ -7,6 +7,7 @@ import "./globals.css";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getReels } from "@/lib/reels";
 import { DEFAULT_NAME, plainText, SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
@@ -32,6 +33,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   ]);
   const isDraftMode = (await draftMode()).isEnabled;
   const name = plainText(home?.name) ?? DEFAULT_NAME;
+  const { demo, voiceover } = getReels(home);
+  const links = [demo, voiceover]
+    .filter((reel) => reel !== null)
+    .map(({ id, heading }) => ({ href: `/#${id}`, label: plainText(heading) ?? heading }));
 
   return (
     <html lang="en" className={`${marcellus.variable} ${hanken.variable} antialiased`} suppressHydrationWarning>
@@ -39,7 +44,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-svh flex-col font-sans theme-fade">
-        <SiteHeader name={name} />
+        <SiteHeader name={name} links={links} />
         {children}
         <SiteFooter name={name} socialLinks={settings?.socialLinks} />
 

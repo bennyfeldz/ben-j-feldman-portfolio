@@ -21,6 +21,8 @@ export const HOME_PAGE_QUERY = defineQuery(`
     tagline,
     intro,
     contactLabel,
-    resumeLabel
+    resumeLabel,
+    demoReel{heading, url, cover},
+    voiceoverReel{heading, "audioUrl": audio.asset->url}
   }
 `);
