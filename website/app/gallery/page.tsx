@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { PhotoGallery } from "@/components/photo-gallery";
+import { GalleryFilter } from "@/components/gallery-filter";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, plainText, shareImage } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
@@ -41,7 +41,7 @@ export default async function GalleryPage() {
       className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6 pb-12 sm:px-10"
     >
       <h1 className="mb-8 font-display text-5xl leading-none text-balance sm:text-6xl lg:mb-12">{gallery.heading}</h1>
-      <PhotoGallery photos={gallery.photos} />
+      <GalleryFilter photos={gallery.photos} />
     </main>
   );
 }

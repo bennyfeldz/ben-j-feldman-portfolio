@@ -21,6 +21,11 @@ export function PhotoGallery({ photos }: Props) {
     dialog.current?.showModal();
   };
 
+  // The close event can arrive after another photo has already opened.
+  const handleClose = () => {
+    if (!dialog.current?.open) setOpenIndex(null);
+  };
+
   const step = (by: number) =>
     setOpenIndex((index) => (index === null ? index : (index + by + photos.length) % photos.length));
 
@@ -61,7 +66,7 @@ export function PhotoGallery({ photos }: Props) {
       <dialog
         ref={dialog}
         aria-label="Photo viewer"
-        onClose={() => setOpenIndex(null)}
+        onClose={handleClose}
         onKeyDown={handleKeyDown}
         className="dark m-0 h-dvh max-h-none w-screen max-w-none bg-page text-ink open:flex open:flex-col"
       >
@@ -86,6 +91,13 @@ export function PhotoGallery({ photos }: Props) {
             />
           )}
         </div>
+
+        {photos.some(({ production }) => production) && (
+          <div className="min-h-16 px-4 pt-3 text-center">
+            <p className="font-semibold">{openPhoto?.production?.title}</p>
+            <p className="text-soft-ink">{openPhoto?.production?.details}</p>
+          </div>
+        )}
 
         <div className="flex min-h-6 justify-center gap-6 p-3">
           {photos.length > 1 && (

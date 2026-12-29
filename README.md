@@ -15,6 +15,7 @@ You can also find everything in a list under **All content**:
 | Page              | What's there                                                  |
 | ----------------- | ------------------------------------------------------------- |
 | Home page         | Name, headshot, tagline, intro, button text, reels and photos |
+| Shows and films   | Title, type, role and year, used to group photos              |
 | Contact and links | Email, resume, social links, and how the site looks on Google |
 
 Buttons, reels, photos and social links appear once they're filled in.

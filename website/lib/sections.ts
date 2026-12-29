@@ -1,9 +1,8 @@
-import { toPhoto } from "@/lib/photos";
+import { toPhoto, type HomePage } from "@/lib/photos";
 import { DEFAULT_NAME, plainText } from "@/lib/site";
 import { videoEmbedUrl } from "@/lib/video";
-import type { HOME_PAGE_QUERY_RESULT } from "@/sanity.types";
 
-type SanityReel = NonNullable<HOME_PAGE_QUERY_RESULT>["demoReel"];
+type SanityReel = NonNullable<HomePage>["demoReel"];
 
 function toReel(id: string, reel: SanityReel | undefined, defaultHeading: string) {
   const embedUrl = videoEmbedUrl(plainText(reel?.url));
@@ -19,10 +18,10 @@ function toReel(id: string, reel: SanityReel | undefined, defaultHeading: string
 }
 
 /** The home page sections that are ready to show. Empty ones are null. */
-export function getSections(home: HOME_PAGE_QUERY_RESULT) {
+export function getSections(home: HomePage) {
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const photos = (home?.gallery?.photos ?? [])
-    .map((photo, index) => toPhoto(photo, `${name}, photo ${index + 1}`))
+    .map((photo, index) => toPhoto(photo, index, name))
     .filter((photo) => photo !== null);
 
   return {

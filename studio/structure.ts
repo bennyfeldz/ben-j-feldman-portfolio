@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { CogIcon } from "@sanity/icons/Cog";
 import { HomeIcon } from "@sanity/icons/Home";
+import { VideoIcon } from "@sanity/icons/Video";
 import type { StructureResolver } from "sanity/structure";
 
 type Singleton = { type: string; title: string; icon: ComponentType };
@@ -17,8 +18,19 @@ export const isSingleton = (type: string) => SINGLETONS.some((singleton) => sing
 export const structure: StructureResolver = (S) =>
   S.list()
     .title("Website")
-    .items(
-      SINGLETONS.map(({ type, title, icon }) =>
+    .items([
+      ...SINGLETONS.map(({ type, title, icon }) =>
         S.listItem().id(type).title(title).icon(icon).child(S.document().schemaType(type).documentId(type).title(title))
-      )
-    );
+      ),
+      S.listItem()
+        .title("Shows and films")
+        .icon(VideoIcon)
+        .child(
+          S.documentTypeList("production")
+            .title("Shows and films")
+            .defaultOrdering([
+              { field: "year", direction: "desc" },
+              { field: "title", direction: "asc" },
+            ])
+        ),
+    ]);

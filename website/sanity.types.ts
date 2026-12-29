@@ -74,6 +74,13 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
+export type ProductionReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "production";
+};
+
 export type HomePage = {
   _id: string;
   _type: "homePage";
@@ -120,6 +127,7 @@ export type HomePage = {
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
+      production?: ProductionReference;
       alt?: string;
       _type: "photo";
       _key: string;
@@ -127,6 +135,19 @@ export type HomePage = {
     heading?: string;
     linkLabel?: string;
   };
+};
+
+export type Production = {
+  _id: string;
+  _type: "production";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  format?:
+    "Film" | "Short film" | "Student film" | "Stage production" | "TV" | "Web series" | "Commercial" | "Music video";
+  role?: string;
+  year?: number;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -238,7 +259,9 @@ export type AllSanitySchemaTypes =
   | SiteSettings
   | SanityImageCrop
   | SanityImageHotspot
+  | ProductionReference
   | HomePage
+  | Production
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -274,7 +297,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    gallery{      heading,      linkLabel,      photos[]{        _key,        alt,        asset,        crop,        hotspot,        "aspectRatio": asset->metadata.dimensions.aspectRatio,        "preview": asset->metadata.lqip      }    }  }
+// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    gallery{      heading,      linkLabel,      photos[]{        _key,        alt,        asset,        crop,        hotspot,        "aspectRatio": asset->metadata.dimensions.aspectRatio,        "preview": asset->metadata.lqip,        production->{_id, title, role, format, year}      }    }  }
 export type HOME_PAGE_QUERY_RESULT = {
   _updatedAt: string;
   name: string | null;
@@ -323,6 +346,22 @@ export type HOME_PAGE_QUERY_RESULT = {
       hotspot: SanityImageHotspot | null;
       aspectRatio: number | null;
       preview: string | null;
+      production: {
+        _id: string;
+        title: string | null;
+        role: string | null;
+        format:
+          | "Commercial"
+          | "Film"
+          | "Music video"
+          | "Short film"
+          | "Stage production"
+          | "Student film"
+          | "TV"
+          | "Web series"
+          | null;
+        year: number | null;
+      } | null;
     }> | null;
   } | null;
 } | null;
@@ -331,7 +370,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage\n  }\n': SITE_SETTINGS_QUERY_RESULT;
-    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    gallery{\n      heading,\n      linkLabel,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    gallery{\n      heading,\n      linkLabel,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

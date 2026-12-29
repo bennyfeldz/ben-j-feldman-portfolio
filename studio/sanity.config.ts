@@ -37,7 +37,11 @@ export default defineConfig({
           { route: "/", type: "homePage" },
           { route: "/gallery", type: "homePage" },
         ],
-        locations: { homePage: { locations: [HOME, GALLERY] }, siteSettings: { locations: [HOME] } },
+        locations: {
+          homePage: { locations: [HOME, GALLERY] },
+          siteSettings: { locations: [HOME] },
+          production: { locations: [GALLERY] },
+        },
       },
     }),
     structureTool({ title: "All content", structure }),

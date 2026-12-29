@@ -99,12 +99,22 @@ export const homePage = defineType({
               options: { hotspot: true },
               fields: [
                 defineField({
+                  name: "production",
+                  title: "Show or film",
+                  type: "reference",
+                  to: [{ type: "production" }],
+                }),
+                defineField({
                   name: "alt",
                   title: "What's in the photo",
                   type: "string",
                   description: "Read aloud to visitors who can't see it.",
                 }),
               ],
+              preview: {
+                select: { media: "asset", title: "production.title" },
+                prepare: ({ media, title }) => ({ media, title: title || "No show or film" }),
+              },
             }),
           ],
         }),
