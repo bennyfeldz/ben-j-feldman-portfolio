@@ -36,7 +36,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
         hotspot,
         "aspectRatio": asset->metadata.dimensions.aspectRatio,
         "preview": asset->metadata.lqip,
-        production->{_id, title, role, format, year}
+        production->{_id, title, role, format, company, month, year}
       }
     }
   }

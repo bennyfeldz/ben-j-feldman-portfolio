@@ -142,9 +142,13 @@ export function PhotoGallery({ photos }: Props) {
         </div>
 
         {photos.some(({ production }) => production) && (
-          <div className="min-h-16 px-4 pt-3 text-center">
+          <div className="min-h-21 px-4 pt-3 text-center">
             <p className="font-semibold">{openPhoto?.production?.title}</p>
-            <p className="text-soft-ink">{openPhoto?.production?.details}</p>
+            {openPhoto?.production?.details.map((line) => (
+              <p key={line} className="text-soft-ink">
+                {line}
+              </p>
+            ))}
           </div>
         )}
 

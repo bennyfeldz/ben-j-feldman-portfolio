@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Marcellus } from "next/font/google";
+import { Hanken_Grotesk, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 
@@ -14,7 +14,7 @@ import { THEME_SCRIPT } from "@/lib/theme";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
-const marcellus = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-marcellus" });
+const sofia = Sofia_Sans_Extra_Condensed({ weight: "800", subsets: ["latin"], variable: "--font-sofia" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${marcellus.variable} ${hanken.variable} antialiased`}
+      className={`${sofia.variable} ${hanken.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

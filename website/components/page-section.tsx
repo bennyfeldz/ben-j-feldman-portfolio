@@ -9,7 +9,7 @@ export function PageSection({ id, heading, editTarget, children }: Props) {
       data-sanity={editTarget}
       className="grid scroll-mt-8 gap-6 lg:gap-10"
     >
-      <h2 id={`${id}-heading`} className="font-display text-4xl leading-none text-balance sm:text-5xl">
+      <h2 id={`${id}-heading`} className="font-display text-6xl leading-none text-balance sm:text-7xl">
         {heading}
       </h2>
       {children}

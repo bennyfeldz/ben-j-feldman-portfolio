@@ -43,10 +43,10 @@ export default async function ResumePage() {
       className="mx-auto w-full max-w-5xl flex-1 px-6 pt-6 pb-12 sm:px-10"
     >
       <div className="mb-8 flex flex-wrap items-center justify-between gap-6 lg:mb-12">
-        <h1 className="font-display text-5xl leading-none sm:text-6xl">Resume</h1>
+        <h1 className="font-display text-7xl leading-none sm:text-8xl">Resume</h1>
         <a
           href={resume.downloadUrl}
-          className="inline-flex min-h-12 items-center gap-3 border-2 border-action bg-action px-6 py-2 text-lg font-semibold text-on-action transition-colors hover:border-action-hover hover:bg-action-hover"
+          className="inline-flex min-h-12 items-center gap-3 border-2 border-sky bg-sky px-6 py-2 text-lg font-semibold text-charcoal transition-colors hover:border-ink hover:bg-ink hover:text-page"
         >
           <Download aria-hidden className="size-5" />
           Download PDF

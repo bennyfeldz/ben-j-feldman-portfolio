@@ -52,7 +52,7 @@ export function FilmStrip({ photos, label }: Props) {
       >
         {film}
       </div>
-      <span className="absolute inset-x-0 inset-y-8 grid place-items-center bg-black/50 p-6 text-center font-display text-4xl text-balance text-white transition-colors group-hover:bg-black/65 sm:inset-y-12 sm:text-6xl">
+      <span className="absolute inset-x-0 inset-y-8 grid place-items-center bg-black/50 p-6 text-center font-display text-6xl leading-none text-balance text-white transition-colors group-hover:bg-black/65 sm:inset-y-12 sm:text-8xl">
         {label}
       </span>
     </Link>

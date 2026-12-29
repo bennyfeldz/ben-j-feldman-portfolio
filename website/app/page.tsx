@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const BUTTON =
   "inline-flex min-h-12 items-center justify-center border-2 px-7 py-2 text-lg font-semibold transition-colors";
-const PRIMARY = "border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover";
+const PRIMARY = "border-sky bg-sky text-charcoal hover:border-ink hover:bg-ink hover:text-page";
 const SECONDARY = "border-ink text-ink hover:bg-ink hover:text-page";
 
 export default async function Home() {
@@ -79,7 +79,7 @@ export default async function Home() {
         <div>
           <h1
             data-sanity={isDraftMode && !home?.name ? editTarget("name") : undefined}
-            className="font-display text-6xl leading-[0.95] tracking-tight text-balance sm:text-7xl xl:text-8xl"
+            className="font-display text-8xl leading-[0.85] text-balance sm:text-9xl"
           >
             {name}
           </h1>

@@ -45,7 +45,7 @@ export function MobileMenu({ links }: Props) {
           <ul className="grid gap-4">
             {links.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} onClick={close} className="block py-2 font-display text-5xl leading-tight">
+                <Link href={href} onClick={close} className="block py-2 font-display text-7xl leading-none">
                   {label}
                 </Link>
               </li>

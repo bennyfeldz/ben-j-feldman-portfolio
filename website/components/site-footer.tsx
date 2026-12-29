@@ -23,7 +23,7 @@ export function SiteFooter({ name, socialLinks }: Props) {
           ))}
         </ul>
       )}
-      <p className="text-soft-ink">
+      <p>
         © {new Date().getFullYear()} {name}
       </p>
     </footer>

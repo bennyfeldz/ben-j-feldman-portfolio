@@ -10,7 +10,7 @@ type Props = { name: string; links: { href: string; label: string }[] };
 export function SiteHeader({ name, links }: Props) {
   return (
     <header className="mx-auto flex w-full max-w-7xl items-center gap-x-3 px-6 py-6 sm:px-10 md:gap-x-8">
-      <Link href="/" aria-label={`${name}, home page`} className="mr-auto font-display text-4xl leading-none">
+      <Link href="/" aria-label={`${name}, home page`} className="mr-auto font-display text-5xl leading-none">
         {initials(name)}
       </Link>
       {links.length > 0 && (

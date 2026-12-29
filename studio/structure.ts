@@ -5,6 +5,8 @@ import { ImagesIcon } from "@sanity/icons/Images";
 import { VideoIcon } from "@sanity/icons/Video";
 import type { StructureBuilder, StructureResolver } from "sanity/structure";
 
+import { NEWEST_FIRST } from "./schemaTypes/production";
+
 type Singleton = { type: string; title: string; icon: ComponentType };
 
 const HOME_PAGE: Singleton = { type: "homePage", title: "Home page", icon: HomeIcon };
@@ -29,13 +31,6 @@ export const structure: StructureResolver = (S) =>
       S.listItem()
         .title("Shows and films")
         .icon(VideoIcon)
-        .child(
-          S.documentTypeList("production")
-            .title("Shows and films")
-            .defaultOrdering([
-              { field: "year", direction: "desc" },
-              { field: "title", direction: "asc" },
-            ])
-        ),
+        .child(S.documentTypeList("production").title("Shows and films").defaultOrdering(NEWEST_FIRST)),
       singletonItem(S, SITE_SETTINGS),
     ]);

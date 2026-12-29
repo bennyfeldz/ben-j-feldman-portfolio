@@ -29,7 +29,7 @@ export function Headshot({ image, preview, name, editTarget }: Props) {
           className="relative size-full object-cover"
         />
       ) : (
-        <div aria-hidden className="relative grid size-full place-items-center bg-[#006daa] text-white">
+        <div aria-hidden className="relative grid size-full place-items-center bg-steel text-white">
           <span className="font-display text-9xl">{initials(name)}</span>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { defineConfig } from "sanity";
+import { media } from "sanity-plugin-media";
 import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 
@@ -17,7 +18,7 @@ const GALLERY = { title: "Gallery", href: "/gallery" };
 
 export default defineConfig({
   name: "default",
-  title: "Website editor",
+  title: "Ben J. Feldman Portfolio",
   projectId,
   dataset,
   schema: {
@@ -48,11 +49,12 @@ export default defineConfig({
       },
     }),
     structureTool({ title: "All content", structure }),
+    media(),
   ],
   releases: { enabled: false },
   scheduledDrafts: { enabled: false },
   document: {
-    newDocumentOptions: (prev) => prev.filter(({ templateId }) => !isSingleton(templateId)),
+    newDocumentOptions: (prev) => prev.filter(({ templateId }) => templateId === "production"),
     actions: (prev, { schemaType }) =>
       isSingleton(schemaType) ? prev.filter(({ action }) => action && SINGLETON_ACTIONS.has(action)) : prev,
   },

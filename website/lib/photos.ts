@@ -1,5 +1,6 @@
 import type { StegaBranded } from "next-sanity";
 
+import { monthAndYear } from "@/lib/months";
 import { plainText } from "@/lib/site";
 import type { HOME_PAGE_QUERY_RESULT } from "@/sanity.types";
 import { urlForImage } from "@/sanity/lib/image";
@@ -11,7 +12,7 @@ export type HomePage = HOME_PAGE_QUERY_RESULT | StegaBranded<HOME_PAGE_QUERY_RES
 
 type SanityPhoto = NonNullable<NonNullable<NonNullable<HomePage>["gallery"]>["photos"]>[number];
 
-type Production = { id: string; title: string; details?: string };
+type Production = { id: string; title: string; details: string[] };
 
 export type Photo = {
   key: string;
@@ -26,8 +27,12 @@ export type Photo = {
 function toProduction(production: SanityPhoto["production"]): Production | undefined {
   if (!production?.title) return undefined;
 
-  const { _id: id, title, role, format, year } = production;
-  return { id, title, details: [role, format, year].filter(Boolean).join(", ") || undefined };
+  const { _id: id, title, role, format, company, month, year } = production;
+  const lines = [
+    [role, format],
+    [company, monthAndYear(month, year)],
+  ];
+  return { id, title, details: lines.map((line) => line.filter(Boolean).join(", ")).filter(Boolean) };
 }
 
 /** A gallery photo at its cropped size, or null while its upload is unfinished. */
