@@ -2,13 +2,13 @@ import { createDataAttribute } from "next-sanity";
 
 import { dataset, projectId, studioUrl } from "../env";
 
-/** Marks a home page field as click-to-edit in the Studio preview. */
-export const editTarget = (path: string) =>
+/** Marks a field as click-to-edit in the Studio preview. */
+export const editTarget = (path: string, document: "homePage" | "gallery" = "homePage") =>
   createDataAttribute({
     baseUrl: studioUrl,
     projectId,
     dataset,
-    id: "homePage",
-    type: "homePage",
+    id: document,
+    type: document,
     path,
   }).toString();

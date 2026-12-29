@@ -81,6 +81,38 @@ export type ProductionReference = {
   [internalGroqTypeReferenceTo]?: "production";
 };
 
+export type Gallery = {
+  _id: string;
+  _type: "gallery";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  photos?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    production?: ProductionReference;
+    alt?: string;
+    _type: "photo";
+    _key: string;
+  }>;
+  heading?: string;
+};
+
+export type Production = {
+  _id: string;
+  _type: "production";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  format?:
+    "Film" | "Short Film" | "Student Film" | "Stage Production" | "TV" | "Web Series" | "Commercial" | "Music Video";
+  role?: string;
+  year?: number;
+};
+
 export type HomePage = {
   _id: string;
   _type: "homePage";
@@ -121,33 +153,7 @@ export type HomePage = {
     };
     heading?: string;
   };
-  gallery?: {
-    photos?: Array<{
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      production?: ProductionReference;
-      alt?: string;
-      _type: "photo";
-      _key: string;
-    }>;
-    heading?: string;
-    linkLabel?: string;
-  };
-};
-
-export type Production = {
-  _id: string;
-  _type: "production";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  format?:
-    "Film" | "Short film" | "Student film" | "Stage production" | "TV" | "Web series" | "Commercial" | "Music video";
-  role?: string;
-  year?: number;
+  galleryLinkLabel?: string;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -260,8 +266,9 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | ProductionReference
-  | HomePage
+  | Gallery
   | Production
+  | HomePage
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -297,7 +304,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    gallery{      heading,      linkLabel,      photos[]{        _key,        alt,        asset,        crop,        hotspot,        "aspectRatio": asset->metadata.dimensions.aspectRatio,        "preview": asset->metadata.lqip,        production->{_id, title, role, format, year}      }    }  }
+// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    galleryLinkLabel,    "gallery": *[_type == "gallery"][0]{      _updatedAt,      heading,      photos[]{        _key,        alt,        asset,        crop,        hotspot,        "aspectRatio": asset->metadata.dimensions.aspectRatio,        "preview": asset->metadata.lqip,        production->{_id, title, role, format, year}      }    }  }
 export type HOME_PAGE_QUERY_RESULT = {
   _updatedAt: string;
   name: string | null;
@@ -335,9 +342,10 @@ export type HOME_PAGE_QUERY_RESULT = {
       _type: "image";
     } | null;
   } | null;
+  galleryLinkLabel: string | null;
   gallery: {
+    _updatedAt: string;
     heading: string | null;
-    linkLabel: string | null;
     photos: Array<{
       _key: string;
       alt: string | null;
@@ -353,12 +361,12 @@ export type HOME_PAGE_QUERY_RESULT = {
         format:
           | "Commercial"
           | "Film"
-          | "Music video"
-          | "Short film"
-          | "Stage production"
-          | "Student film"
+          | "Music Video"
+          | "Short Film"
+          | "Stage Production"
+          | "Student Film"
           | "TV"
-          | "Web series"
+          | "Web Series"
           | null;
         year: number | null;
       } | null;
@@ -370,7 +378,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage\n  }\n': SITE_SETTINGS_QUERY_RESULT;
-    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    gallery{\n      heading,\n      linkLabel,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

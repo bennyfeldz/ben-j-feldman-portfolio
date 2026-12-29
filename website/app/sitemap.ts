@@ -13,6 +13,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: SITE_URL, lastModified: edited.at(-1) },
-    ...(getSections(home).gallery ? [{ url: `${SITE_URL}/gallery`, lastModified: home?._updatedAt }] : []),
+    ...(getSections(home).gallery ? [{ url: `${SITE_URL}/gallery`, lastModified: home?.gallery?._updatedAt }] : []),
   ];
 }

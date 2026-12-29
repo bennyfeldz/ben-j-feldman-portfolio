@@ -1,5 +1,5 @@
 import { HomeIcon } from "@sanity/icons/Home";
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 
 import { videoEmbedUrl } from "../../website/lib/video";
 
@@ -80,52 +80,10 @@ export const homePage = defineType({
     videoReel("demoReel", "Demo reel"),
     videoReel("voiceoverReel", "Voiceover reel"),
     defineField({
-      name: "gallery",
-      title: "Photo gallery",
-      type: "object",
-      options: { collapsible: true },
-      fields: [
-        defineField({
-          name: "photos",
-          title: "Photos",
-          type: "array",
-          description: "Hidden until you add some. The first six also show on the home page.",
-          options: { layout: "grid" },
-          of: [
-            defineArrayMember({
-              name: "photo",
-              title: "Photo",
-              type: "image",
-              options: { hotspot: true },
-              fields: [
-                defineField({
-                  name: "production",
-                  title: "Show or film",
-                  type: "reference",
-                  to: [{ type: "production" }],
-                }),
-                defineField({
-                  name: "alt",
-                  title: "What's in the photo",
-                  type: "string",
-                  description: "Read aloud to visitors who can't see it.",
-                }),
-              ],
-              preview: {
-                select: { media: "asset", title: "production.title" },
-                prepare: ({ media, title }) => ({ media, title: title || "No show or film" }),
-              },
-            }),
-          ],
-        }),
-        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Gallery" }),
-        defineField({
-          name: "linkLabel",
-          title: "Home page link text",
-          type: "string",
-          placeholder: "See all photos",
-        }),
-      ],
+      name: "galleryLinkLabel",
+      title: "Gallery link text",
+      type: "string",
+      placeholder: "See all photos",
     }),
   ],
   preview: {

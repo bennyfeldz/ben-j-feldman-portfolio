@@ -35,10 +35,11 @@ export default defineConfig({
       resolve: {
         mainDocuments: [
           { route: "/", type: "homePage" },
-          { route: "/gallery", type: "homePage" },
+          { route: "/gallery", type: "gallery" },
         ],
         locations: {
-          homePage: { locations: [HOME, GALLERY] },
+          homePage: { locations: [HOME] },
+          gallery: { locations: [GALLERY, HOME] },
           siteSettings: { locations: [HOME] },
           production: { locations: [GALLERY] },
         },

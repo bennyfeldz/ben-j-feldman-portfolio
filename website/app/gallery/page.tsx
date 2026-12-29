@@ -37,7 +37,7 @@ export default async function GalleryPage() {
 
   return (
     <main
-      data-sanity={isDraftMode ? editTarget("gallery") : undefined}
+      data-sanity={isDraftMode ? editTarget("photos", "gallery") : undefined}
       className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6 pb-12 sm:px-10"
     >
       <h1 className="mb-8 font-display text-5xl leading-none text-balance sm:text-6xl lg:mb-12">{gallery.heading}</h1>

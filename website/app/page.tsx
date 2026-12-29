@@ -113,7 +113,7 @@ export default async function Home() {
             <PageSection
               id={gallery.id}
               heading={gallery.heading}
-              editTarget={isDraftMode ? editTarget("gallery") : undefined}
+              editTarget={isDraftMode ? editTarget("photos", "gallery") : undefined}
               isWide
             >
               <FilmStrip photos={gallery.photos} label={gallery.linkLabel} />

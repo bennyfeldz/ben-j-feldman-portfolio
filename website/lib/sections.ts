@@ -32,7 +32,7 @@ export function getSections(home: HomePage) {
           id: "gallery",
           href: "/gallery",
           heading: home?.gallery?.heading || "Gallery",
-          linkLabel: home?.gallery?.linkLabel || "See all photos",
+          linkLabel: home?.galleryLinkLabel || "See all photos",
           photos,
         }
       : null,

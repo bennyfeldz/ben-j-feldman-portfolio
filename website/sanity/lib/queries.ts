@@ -24,9 +24,10 @@ export const HOME_PAGE_QUERY = defineQuery(`
     resumeLabel,
     demoReel{heading, url, cover},
     voiceoverReel{heading, url, cover},
-    gallery{
+    galleryLinkLabel,
+    "gallery": *[_type == "gallery"][0]{
+      _updatedAt,
       heading,
-      linkLabel,
       photos[]{
         _key,
         alt,
