@@ -20,7 +20,7 @@ export async function ReelSection({ id, heading, embedUrl, cover, editTarget }: 
   const picture = cover ? urlForImage(cover).width(1600).height(900).fit("crop").url() : await videoStill(embedUrl);
 
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} data-sanity={editTarget} className="scroll-mt-8">
+    <section id={id} aria-labelledby={`${id}-heading`} data-sanity={editTarget}>
       <h2 id={`${id}-heading`} className="sr-only">
         {title}
       </h2>

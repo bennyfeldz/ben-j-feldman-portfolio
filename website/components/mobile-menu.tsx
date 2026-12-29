@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
+
+import { NavLink } from "@/components/nav-link";
 
 type Props = { links: { href: string; label: string }[] };
 
@@ -36,7 +37,7 @@ export function MobileMenu({ links }: Props) {
       <dialog
         ref={dialog}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-page px-6 py-6 text-ink transition-opacity duration-200 sm:px-10 starting:open:opacity-0"
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-page px-6 py-3.5 text-ink transition-opacity duration-200 sm:px-10 starting:open:opacity-0"
       >
         <button type="button" aria-label="Close menu" onClick={close} className={`${CONTROL} -mr-2.5 ml-auto`}>
           <X aria-hidden className="size-7" />
@@ -45,9 +46,13 @@ export function MobileMenu({ links }: Props) {
           <ul className="grid gap-4">
             {links.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} onClick={close} className="block py-2 font-display text-7xl leading-none">
+                <NavLink
+                  href={href}
+                  onClick={close}
+                  className="block py-2 font-display text-7xl leading-none decoration-4 underline-offset-8"
+                >
                   {label}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>

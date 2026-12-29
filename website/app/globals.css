@@ -46,6 +46,8 @@
 @layer base {
   html {
     scrollbar-color: var(--color-sky) var(--page);
+    /* Room for the pinned header. */
+    scroll-padding-top: 6rem;
 
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
@@ -78,6 +80,25 @@
 @utility theme-fade {
   @media (prefers-reduced-motion: no-preference) {
     transition: background-color 400ms ease;
+  }
+}
+
+/* A line and soft shadow under the header that fade in once the page scrolls. */
+@utility lift-on-scroll {
+  border-bottom: 2px solid var(--ink);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+
+  @supports (animation-timeline: scroll()) {
+    animation: lift-on-scroll linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 4rem;
+  }
+}
+
+@keyframes lift-on-scroll {
+  from {
+    border-color: transparent;
+    box-shadow: 0 4px 12px transparent;
   }
 }
 
