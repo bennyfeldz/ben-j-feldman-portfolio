@@ -45,6 +45,8 @@
 
 @layer base {
   html {
+    scrollbar-color: var(--color-sky) var(--page);
+
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
     }

@@ -5,6 +5,8 @@ import { VisualEditing } from "next-sanity/visual-editing";
 
 import "./globals.css";
 
+import NextTopLoader from "nextjs-toploader";
+
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getResume } from "@/lib/resume";
@@ -51,9 +53,15 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-svh flex-col font-sans theme-fade">
+        <NextTopLoader color="var(--color-sky)" showSpinner={false} />
         <SiteHeader name={name} links={links} />
         {children}
-        <SiteFooter name={name} socialLinks={settings?.socialLinks} />
+        <SiteFooter
+          name={name}
+          email={plainText(settings?.email)}
+          emailLabel={home?.contactLabel || "Email me"}
+          socialLinks={settings?.socialLinks}
+        />
 
         <SanityLive />
         {isDraftMode && <VisualEditing />}
