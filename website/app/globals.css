@@ -84,3 +84,9 @@
 @utility paused {
   animation-play-state: paused;
 }
+
+/* The gallery photo growing into the full-screen view and back. */
+::view-transition-group(photo) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}

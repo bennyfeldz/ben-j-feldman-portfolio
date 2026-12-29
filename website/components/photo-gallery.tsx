@@ -3,22 +3,60 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { flushSync } from "react-dom";
 
 import type { Photo } from "@/lib/photos";
+import { withTransition } from "@/lib/view-transition";
 
 type Props = { photos: Photo[] };
 
+const TRANSITION_NAME = "photo";
 const CONTROL = "grid size-12 cursor-pointer place-items-center";
 
 /** Photos in rows, each opening a larger view. */
 export function PhotoGallery({ photos }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [smallSrc, setSmallSrc] = useState<string>();
   const openPhoto = openIndex === null ? undefined : photos[openIndex];
 
-  const open = (index: number) => {
+  const thumbnail = (index: number) => list.current?.children[index]?.querySelector("img");
+
+  // The small photo stands in until the large one loads.
+  const show = (index: number) => {
+    setSmallSrc(thumbnail(index)?.currentSrc);
     setOpenIndex(index);
-    dialog.current?.showModal();
+  };
+
+  const open = async (index: number) => {
+    const from = thumbnail(index);
+    if (from) from.style.viewTransitionName = TRANSITION_NAME;
+
+    await withTransition(() => {
+      if (from) from.style.viewTransitionName = "";
+      flushSync(() => show(index));
+      dialog.current?.showModal();
+    });
+  };
+
+  const close = async () => {
+    const to = openIndex === null ? undefined : thumbnail(openIndex);
+
+    await withTransition(() => {
+      flushSync(() => setOpenIndex(null));
+      dialog.current?.close();
+      if (!to) return;
+      to.style.viewTransitionName = TRANSITION_NAME;
+      to.scrollIntoView({ block: "nearest", behavior: "instant" });
+      to.closest("button")?.focus({ preventScroll: true });
+    });
+    if (to) to.style.viewTransitionName = "";
+  };
+
+  const handleCancel = (event: React.SyntheticEvent) => {
+    event.preventDefault();
+    void close();
   };
 
   // The close event can arrive after another photo has already opened.
@@ -26,8 +64,9 @@ export function PhotoGallery({ photos }: Props) {
     if (!dialog.current?.open) setOpenIndex(null);
   };
 
-  const step = (by: number) =>
-    setOpenIndex((index) => (index === null ? index : (index + by + photos.length) % photos.length));
+  const step = (by: number) => {
+    if (openIndex !== null) show((openIndex + by + photos.length) % photos.length);
+  };
 
   const handleKeyDown = ({ key }: React.KeyboardEvent) => {
     if (key === "ArrowLeft") step(-1);
@@ -36,7 +75,7 @@ export function PhotoGallery({ photos }: Props) {
 
   return (
     <>
-      <ul className="flex flex-wrap gap-3 after:grow-99999 sm:gap-4">
+      <ul ref={list} className="flex flex-wrap gap-3 after:grow-99999 sm:gap-4">
         {photos.map((photo, index) => (
           <li
             key={photo.key}
@@ -66,6 +105,7 @@ export function PhotoGallery({ photos }: Props) {
       <dialog
         ref={dialog}
         aria-label="Photo viewer"
+        onCancel={handleCancel}
         onClose={handleClose}
         onKeyDown={handleKeyDown}
         className="dark m-0 h-dvh max-h-none w-screen max-w-none bg-page text-ink open:flex open:flex-col"
@@ -74,20 +114,29 @@ export function PhotoGallery({ photos }: Props) {
           <p aria-live="polite" className="pl-3 font-semibold">
             {openIndex !== null && `${openIndex + 1} of ${photos.length}`}
           </p>
-          <button type="button" aria-label="Close" onClick={() => dialog.current?.close()} className={CONTROL}>
+          <button type="button" aria-label="Close" onClick={close} className={CONTROL}>
             <X aria-hidden className="size-7" />
           </button>
         </div>
 
-        <div className="relative mx-4 min-h-0 flex-1">
+        <div className="@container-size mx-4 grid min-h-0 flex-1 place-items-center">
           {openPhoto && (
             <Image
               key={openPhoto.key}
               src={openPhoto.src}
               alt={openPhoto.alt}
-              fill
+              width={openPhoto.width}
+              height={openPhoto.height}
               sizes="100vw"
-              className="object-contain"
+              loading="eager"
+              style={
+                {
+                  "--ratio": openPhoto.width / openPhoto.height,
+                  backgroundImage: smallSrc && `url("${smallSrc}")`,
+                  viewTransitionName: TRANSITION_NAME,
+                } as React.CSSProperties
+              }
+              className="h-auto w-[min(100cqw,100cqh*var(--ratio))] bg-cover"
             />
           )}
         </div>
