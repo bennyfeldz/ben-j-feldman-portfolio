@@ -19,7 +19,7 @@ export function Logo({ name, className = "" }: Props) {
       {letters}
       <span
         aria-hidden
-        className="pointer-events-none absolute -inset-x-6 -inset-y-3 overflow-hidden text-charcoal opacity-0 transition-opacity duration-100 group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="pointer-events-none absolute -inset-x-6 -inset-y-3 overflow-hidden text-on-block opacity-0 transition-opacity duration-100 group-hover:opacity-100 group-focus-visible:opacity-100"
       >
         <span className="absolute inset-x-0 bottom-0 bg-sky motion-safe:group-hover:animate-reel motion-safe:group-focus-visible:animate-reel">
           {Array.from({ length: FRAMES }, (_, index) => (

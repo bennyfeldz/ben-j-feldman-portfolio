@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const BUTTON =
   "inline-flex min-h-12 items-center justify-center border-2 px-7 py-2 text-lg font-semibold transition-colors";
-const PRIMARY = "border-sky bg-sky text-charcoal hover:border-ink hover:bg-ink hover:text-page";
+const PRIMARY = "border-sky bg-sky text-on-block hover:border-ink hover:bg-ink hover:text-page";
 const SECONDARY = "border-ink text-ink hover:bg-ink hover:text-page";
 
 export default async function Home() {

@@ -53,7 +53,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-svh flex-col font-sans theme-fade">
-        <NextTopLoader color="var(--color-sky)" showSpinner={false} />
+        <NextTopLoader color="var(--bar)" showSpinner={false} />
         <SiteHeader name={name} links={links} />
         {children}
         <SiteFooter

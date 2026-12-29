@@ -29,7 +29,7 @@ export function VideoPlayer({ title, label, embedUrl, isFlipped = false, childre
       >
         <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
         <span className="absolute inset-x-0 bottom-0 flex items-center gap-4 px-[9%] pb-[9%] sm:gap-5">
-          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-sky text-charcoal outline-offset-4 outline-white transition-transform group-hover:scale-110 group-focus-visible:outline-3 motion-reduce:transition-none sm:size-16">
+          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-sky text-on-block outline-offset-4 outline-white transition-transform group-hover:scale-110 group-focus-visible:outline-3 motion-reduce:transition-none sm:size-16">
             <Play aria-hidden className="size-6 translate-x-0.5 fill-current sm:size-7" />
           </span>
           <span className="font-display text-4xl leading-none text-balance sm:text-5xl">{label}</span>
