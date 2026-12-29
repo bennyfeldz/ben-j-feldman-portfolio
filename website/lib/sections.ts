@@ -9,7 +9,13 @@ function toReel(id: string, reel: SanityReel | undefined, defaultHeading: string
   const embedUrl = videoEmbedUrl(plainText(reel?.url));
   if (!embedUrl) return null;
 
-  return { id, heading: reel?.heading || defaultHeading, embedUrl, cover: reel?.cover?.asset ? reel.cover : null };
+  return {
+    id,
+    href: `/#${id}`,
+    heading: reel?.heading || defaultHeading,
+    embedUrl,
+    cover: reel?.cover?.asset ? reel.cover : null,
+  };
 }
 
 /** The home page sections that are ready to show. Empty ones are null. */
@@ -22,6 +28,14 @@ export function getSections(home: HOME_PAGE_QUERY_RESULT) {
   return {
     demo: toReel("demo-reel", home?.demoReel, "Demo reel"),
     voiceover: toReel("voiceover-reel", home?.voiceoverReel, "Voiceover reel"),
-    gallery: photos.length ? { id: "photos", heading: home?.gallery?.heading || "Photos", photos } : null,
+    gallery: photos.length
+      ? {
+          id: "gallery",
+          href: "/gallery",
+          heading: home?.gallery?.heading || "Gallery",
+          linkLabel: home?.gallery?.linkLabel || "See all photos",
+          photos,
+        }
+      : null,
   };
 }

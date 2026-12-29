@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
-import { createDataAttribute } from "next-sanity";
 
+import { FilmStrip } from "@/components/film-strip";
 import { Headshot } from "@/components/headshot";
 import { JsonLd } from "@/components/json-ld";
 import { PageSection } from "@/components/page-section";
-import { PhotoGallery } from "@/components/photo-gallery";
 import { ReelSection } from "@/components/reel-section";
 import { profileSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
-import { dataset, projectId, studioUrl } from "@/sanity/env";
+import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
@@ -40,17 +39,6 @@ const BUTTON =
   "inline-flex min-h-12 items-center justify-center border-2 px-7 py-2 text-lg font-semibold transition-colors";
 const PRIMARY = "border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover";
 const SECONDARY = "border-ink text-ink hover:bg-ink hover:text-page";
-
-/** Marks a field as click-to-edit in the Studio preview. */
-const editTarget = (path: string) =>
-  createDataAttribute({
-    baseUrl: studioUrl,
-    projectId,
-    dataset,
-    id: "homePage",
-    type: "homePage",
-    path,
-  }).toString();
 
 export default async function Home() {
   const { isEnabled: isDraftMode } = await draftMode();
@@ -128,7 +116,7 @@ export default async function Home() {
               editTarget={isDraftMode ? editTarget("gallery") : undefined}
               isWide
             >
-              <PhotoGallery photos={gallery.photos} />
+              <FilmStrip photos={gallery.photos} label={gallery.linkLabel} />
             </PageSection>
           )}
         </div>

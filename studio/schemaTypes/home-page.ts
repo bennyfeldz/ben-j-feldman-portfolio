@@ -89,7 +89,7 @@ export const homePage = defineType({
           name: "photos",
           title: "Photos",
           type: "array",
-          description: "Hidden until you add some. You can drop in several at once.",
+          description: "Hidden until you add some. The first six also show on the home page.",
           options: { layout: "grid" },
           of: [
             defineArrayMember({
@@ -108,7 +108,13 @@ export const homePage = defineType({
             }),
           ],
         }),
-        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Photos" }),
+        defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Gallery" }),
+        defineField({
+          name: "linkLabel",
+          title: "Home page link text",
+          type: "string",
+          placeholder: "See all photos",
+        }),
       ],
     }),
   ],

@@ -26,6 +26,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     voiceoverReel{heading, url, cover},
     gallery{
       heading,
+      linkLabel,
       photos[]{
         _key,
         alt,

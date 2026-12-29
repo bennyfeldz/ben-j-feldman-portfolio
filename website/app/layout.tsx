@@ -36,10 +36,15 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const { demo, voiceover, gallery } = getSections(home);
   const links = [demo, voiceover, gallery]
     .filter((section) => section !== null)
-    .map(({ id, heading }) => ({ href: `/#${id}`, label: plainText(heading) ?? heading }));
+    .map(({ href, heading }) => ({ href, label: plainText(heading) ?? heading }));
 
   return (
-    <html lang="en" className={`${marcellus.variable} ${hanken.variable} antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${marcellus.variable} ${hanken.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

@@ -11,7 +11,8 @@ const previewOrigin = /^https?:\/\//.test(previewUrl) ? previewUrl : `https://${
 
 const SINGLETON_ACTIONS = new Set(["publish", "discardChanges", "restore"]);
 
-const onHomePage = { locations: [{ title: "Home page", href: "/" }] };
+const HOME = { title: "Home page", href: "/" };
+const GALLERY = { title: "Gallery", href: "/gallery" };
 
 export default defineConfig({
   name: "default",
@@ -32,8 +33,11 @@ export default defineConfig({
         },
       },
       resolve: {
-        mainDocuments: [{ route: "/", type: "homePage" }],
-        locations: { homePage: onHomePage, siteSettings: onHomePage },
+        mainDocuments: [
+          { route: "/", type: "homePage" },
+          { route: "/gallery", type: "homePage" },
+        ],
+        locations: { homePage: { locations: [HOME, GALLERY] }, siteSettings: { locations: [HOME] } },
       },
     }),
     structureTool({ title: "All content", structure }),
