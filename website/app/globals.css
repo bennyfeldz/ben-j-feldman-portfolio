@@ -35,7 +35,7 @@
   --color-soft-ink: var(--soft-ink);
   --font-sans: var(--font-hanken), system-ui, sans-serif;
   --animate-film: film linear infinite;
-  --animate-countdown: countdown 1.6s ease-in-out both;
+  --animate-reel: reel 600ms cubic-bezier(0.2, 0.6, 0.3, 1);
 
   @keyframes film {
     to {
@@ -43,26 +43,9 @@
     }
   }
 
-  /* Five frames, stopping briefly on each number. */
-  @keyframes countdown {
-    12%,
-    24% {
-      transform: translateY(-20%);
-    }
-
-    36%,
-    48% {
-      transform: translateY(-40%);
-    }
-
-    60%,
-    72% {
-      transform: translateY(-60%);
-    }
-
-    86%,
-    to {
-      transform: translateY(-80%);
+  @keyframes reel {
+    from {
+      transform: translateY(calc(100% - 4.5rem));
     }
   }
 }
