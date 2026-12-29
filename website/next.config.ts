@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
         hostname: "cdn.sanity.io",
         pathname: "/images/kaijv7dn/**",
       },
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+      { protocol: "https", hostname: "i.vimeocdn.com", pathname: "/video/**" },
     ],
   },
 };

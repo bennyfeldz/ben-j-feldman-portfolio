@@ -107,16 +107,19 @@ export default async function Home() {
 
       {(demo || voiceover || gallery) && (
         <div className="mt-20 mb-12 grid gap-20 lg:gap-28">
-          {demo && <ReelSection {...demo} editTarget={isDraftMode ? editTarget("demoReel") : undefined} />}
-          {voiceover && (
-            <ReelSection {...voiceover} editTarget={isDraftMode ? editTarget("voiceoverReel") : undefined} />
+          {(demo || voiceover) && (
+            <div className={`grid gap-6 ${demo && voiceover ? "lg:grid-cols-2" : ""}`}>
+              {demo && <ReelSection {...demo} editTarget={isDraftMode ? editTarget("demoReel") : undefined} />}
+              {voiceover && (
+                <ReelSection {...voiceover} editTarget={isDraftMode ? editTarget("voiceoverReel") : undefined} />
+              )}
+            </div>
           )}
           {gallery && (
             <PageSection
               id={gallery.id}
               heading={gallery.heading}
               editTarget={isDraftMode ? editTarget("photos", "gallery") : undefined}
-              isWide
             >
               <FilmStrip photos={gallery.photos} label={gallery.linkLabel} />
             </PageSection>

@@ -22,7 +22,7 @@ const videoReel = (name: string, title: string) =>
         name: "cover",
         title: "Cover photo",
         type: "image",
-        description: "Defaults to a solid color.",
+        description: "Defaults to a picture from the video.",
         options: { hotspot: true },
       }),
       defineField({ name: "heading", title: "Heading", type: "string", placeholder: title }),
