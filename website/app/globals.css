@@ -102,13 +102,6 @@
   }
 }
 
-/* Cuts an element into a puddle shape. */
-@utility puddle {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cpath d='M225 4C257 8 307 13 335 36C363 59 384 105 392 140C400 175 380 210 380 245C380 280 401 316 393 350C385 384 358 428 330 452C302 476 261 492 225 495C189 498 147 484 115 472C83 460 50 450 32 425C14 400 8 359 6 325C4 291 20 254 21 220C22 186 3 152 10 122C17 92 40 60 62 42C84 24 115 20 142 14C169 8 193 0 225 4Z'/%3E%3C/svg%3E");
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-}
-
 /* Blob outlines for the reels, and the rectangle they open into. All three need the same number of curves to animate. */
 @utility clip-blob {
   clip-path: shape(
@@ -170,6 +163,14 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Crect x='6' width='16' height='24' rx='4'/%3E%3C/svg%3E");
   mask-size: auto 100%;
   mask-repeat: round no-repeat;
+}
+
+/* The same holes running down a strip, showing the page through it. */
+@utility film-holes-down {
+  background-color: var(--page);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40'%3E%3Crect y='10' width='24' height='20' rx='5'/%3E%3C/svg%3E");
+  mask-size: 100% auto;
+  mask-repeat: no-repeat round;
 }
 
 @utility paused {
