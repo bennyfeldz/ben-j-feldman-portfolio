@@ -35,10 +35,34 @@
   --color-soft-ink: var(--soft-ink);
   --font-sans: var(--font-hanken), system-ui, sans-serif;
   --animate-film: film linear infinite;
+  --animate-countdown: countdown 1.6s ease-in-out both;
 
   @keyframes film {
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  /* Five frames, stopping briefly on each number. */
+  @keyframes countdown {
+    12%,
+    24% {
+      transform: translateY(-20%);
+    }
+
+    36%,
+    48% {
+      transform: translateY(-40%);
+    }
+
+    60%,
+    72% {
+      transform: translateY(-60%);
+    }
+
+    86%,
+    to {
+      transform: translateY(-80%);
     }
   }
 }

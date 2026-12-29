@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-import { initials } from "@/lib/site";
+import { Logo } from "@/components/logo";
 
 type SocialLink = { _key: string; label?: string | null; url?: string | null };
 type Props = { name: string; email?: string; emailLabel: string; socialLinks?: SocialLink[] | null };
@@ -14,9 +12,7 @@ export function SiteFooter({ name, email, emailLabel, socialLinks }: Props) {
   return (
     <footer className="mx-auto mt-10 w-full max-w-7xl px-6 pb-8 sm:px-10">
       <div className="flex flex-col justify-between gap-x-12 gap-y-5 border-t-2 border-ink pt-8 lg:flex-row lg:items-center">
-        <Link href="/" aria-label={`${name}, home page`} className="self-start font-display text-5xl leading-none">
-          {initials(name)}
-        </Link>
+        <Logo name={name} className="self-start" />
         {(email || links.length > 0) && (
           <ul className="flex flex-wrap gap-x-8 lg:justify-end">
             {email && (
