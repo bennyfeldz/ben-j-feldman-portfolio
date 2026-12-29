@@ -111,7 +111,11 @@ export default async function Home() {
             <div className={`grid gap-6 ${demo && voiceover ? "lg:grid-cols-2" : ""}`}>
               {demo && <ReelSection {...demo} editTarget={isDraftMode ? editTarget("demoReel") : undefined} />}
               {voiceover && (
-                <ReelSection {...voiceover} editTarget={isDraftMode ? editTarget("voiceoverReel") : undefined} />
+                <ReelSection
+                  {...voiceover}
+                  isFlipped
+                  editTarget={isDraftMode ? editTarget("voiceoverReel") : undefined}
+                />
               )}
             </div>
           )}

@@ -102,6 +102,68 @@
   }
 }
 
+/* Cuts an element into a puddle shape. */
+@utility puddle {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cpath d='M225 4C257 8 307 13 335 36C363 59 384 105 392 140C400 175 380 210 380 245C380 280 401 316 393 350C385 384 358 428 330 452C302 476 261 492 225 495C189 498 147 484 115 472C83 460 50 450 32 425C14 400 8 359 6 325C4 291 20 254 21 220C22 186 3 152 10 122C17 92 40 60 62 42C84 24 115 20 142 14C169 8 193 0 225 4Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* Blob outlines for the reels, and the rectangle they open into. All three need the same number of curves to animate. */
+@utility clip-blob {
+  clip-path: shape(
+    from 11% 13%,
+    curve to 33% 1% with 17.9% 4.8% / 24.7% 2.2%,
+    curve to 66% 5% with 44.9% -0.7% / 54.1% 2.9%,
+    curve to 90% 11% with 74.7% 6.5% / 82.3% 3.8%,
+    curve to 99.5% 36% with 95.4% 16% / 98.1% 25.4%,
+    curve to 97% 65% with 100.8% 46.3% / 99.1% 55.1%,
+    curve to 88% 90% with 94.9% 75% / 93.3% 85%,
+    curve to 64% 96% with 80.3% 97.2% / 72.7% 94.5%,
+    curve to 34% 99.5% with 53.2% 97.9% / 44.8% 100.9%,
+    curve to 10% 89% with 25.1% 98.3% / 17.6% 97.3%,
+    curve to 0.8% 63% with 4.7% 83.2% / 2.2% 73.8%,
+    curve to 3% 37% with -0.4% 53.8% / 1.2% 45.9%,
+    curve to 11% 13% with 4.9% 27.6% / 6.3% 18.6%
+  );
+}
+
+@utility clip-blob-flipped {
+  clip-path: shape(
+    from 12% 10%,
+    curve to 36% 4% with 19.7% 2.8% / 27.3% 5.5%,
+    curve to 66% 0.5% with 46.8% 2.1% / 55.2% -0.9%,
+    curve to 90% 11% with 74.9% 1.7% / 82.4% 2.7%,
+    curve to 99.2% 37% with 95.3% 16.8% / 97.8% 26.2%,
+    curve to 97% 63% with 100.4% 46.2% / 98.8% 54.1%,
+    curve to 89% 87% with 95.1% 72.4% / 93.7% 81.4%,
+    curve to 67% 99% with 82.1% 95.2% / 75.3% 97.8%,
+    curve to 34% 95% with 55.1% 100.7% / 45.9% 97.1%,
+    curve to 10% 89% with 25.3% 93.5% / 17.7% 96.2%,
+    curve to 0.5% 64% with 4.6% 84% / 1.9% 74.6%,
+    curve to 3% 35% with -0.8% 53.7% / 0.9% 44.9%,
+    curve to 12% 10% with 5.1% 25% / 6.7% 15%
+  );
+}
+
+@utility clip-open {
+  clip-path: shape(
+    from 0% 0%,
+    curve to 33.3% 0% with 11.1% 0% / 22.2% 0%,
+    curve to 66.7% 0% with 44.4% 0% / 55.6% 0%,
+    curve to 100% 0% with 77.8% 0% / 88.9% 0%,
+    curve to 100% 33.3% with 100% 11.1% / 100% 22.2%,
+    curve to 100% 66.7% with 100% 44.4% / 100% 55.6%,
+    curve to 100% 100% with 100% 77.8% / 100% 88.9%,
+    curve to 66.7% 100% with 88.9% 100% / 77.8% 100%,
+    curve to 33.3% 100% with 55.6% 100% / 44.4% 100%,
+    curve to 0% 100% with 22.2% 100% / 11.1% 100%,
+    curve to 0% 66.7% with 0% 88.9% / 0% 77.8%,
+    curve to 0% 33.3% with 0% 55.6% / 0% 44.4%,
+    curve to 0% 0% with 0% 22.2% / 0% 11.1%
+  );
+}
+
 /* The rounded holes along the edges of a film strip. */
 @utility film-holes {
   background-color: var(--color-silver);

@@ -12,10 +12,11 @@ type Props = {
   embedUrl: string;
   cover: SanityImageSource | null;
   editTarget?: string;
+  isFlipped?: boolean;
 };
 
 /** A reel, shown as a picture with its title until it's played. */
-export async function ReelSection({ id, heading, embedUrl, cover, editTarget }: Props) {
+export async function ReelSection({ id, heading, embedUrl, cover, editTarget, isFlipped }: Props) {
   const title = plainText(heading) ?? heading;
   const picture = cover ? urlForImage(cover).width(1600).height(900).fit("crop").url() : await videoStill(embedUrl);
 
@@ -24,7 +25,7 @@ export async function ReelSection({ id, heading, embedUrl, cover, editTarget }: 
       <h2 id={`${id}-heading`} className="sr-only">
         {title}
       </h2>
-      <VideoPlayer title={title} label={heading} embedUrl={embedUrl}>
+      <VideoPlayer title={title} label={heading} embedUrl={embedUrl} isFlipped={isFlipped}>
         {picture && (
           <Image src={picture} alt="" fill sizes="(min-width: 1024px) 40rem, 100vw" className="object-cover" />
         )}
