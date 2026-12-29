@@ -14,12 +14,12 @@ export function SiteHeader({ name, links }: Props) {
       </Link>
       {links.length > 0 && (
         <nav aria-label="Main" className="order-last w-full sm:order-none sm:w-auto">
-          <ul className="flex flex-wrap gap-x-5 sm:justify-end sm:gap-x-8">
+          <ul className="flex flex-wrap gap-x-3 sm:justify-end sm:gap-x-8">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="inline-block py-1.5 font-semibold decoration-2 underline-offset-4 hover:underline sm:text-lg"
+                  className="inline-block py-1.5 text-[0.9375rem] font-semibold decoration-2 underline-offset-4 hover:underline sm:text-lg"
                 >
                   {label}
                 </Link>

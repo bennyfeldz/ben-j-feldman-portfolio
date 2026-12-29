@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
+import Link from "next/link";
 
 import { FilmStrip } from "@/components/film-strip";
 import { Headshot } from "@/components/headshot";
 import { JsonLd } from "@/components/json-ld";
 import { PageSection } from "@/components/page-section";
 import { ReelSection } from "@/components/reel-section";
+import { getResume } from "@/lib/resume";
 import { profileSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
@@ -51,7 +53,7 @@ export default async function Home() {
   const tagline = home?.tagline || DEFAULT_TAGLINE;
   const headshot = home?.headshot?.asset ? home.headshot : null;
   const email = plainText(settings?.email);
-  const resumeUrl = plainText(settings?.resumeUrl);
+  const resume = getResume(settings?.resumeUrl);
   const { demo, voiceover, gallery } = getSections(home);
 
   return (
@@ -86,17 +88,17 @@ export default async function Home() {
             <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-pretty whitespace-pre-line">{home.intro}</p>
           )}
 
-          {(email || resumeUrl) && (
+          {(email || resume) && (
             <div className="mt-10 flex flex-wrap gap-4">
               {email && (
                 <a href={`mailto:${email}`} className={`${BUTTON} ${PRIMARY}`}>
                   {home?.contactLabel || "Email me"}
                 </a>
               )}
-              {resumeUrl && (
-                <a href={resumeUrl} target="_blank" rel="noopener" className={`${BUTTON} ${SECONDARY}`}>
+              {resume && (
+                <Link href={resume.href} className={`${BUTTON} ${SECONDARY}`}>
                   {home?.resumeLabel || "View resume"}
-                </a>
+                </Link>
               )}
             </div>
           )}

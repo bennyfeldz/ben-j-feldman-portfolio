@@ -7,6 +7,7 @@ import "./globals.css";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getResume } from "@/lib/resume";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, plainText, SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -34,7 +35,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const isDraftMode = (await draftMode()).isEnabled;
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const { demo, voiceover, gallery } = getSections(home);
-  const links = [demo, voiceover, gallery]
+  const resume = getResume(settings?.resumeUrl);
+  const links = [demo, voiceover, gallery, resume && { href: resume.href, heading: "Resume" }]
     .filter((section) => section !== null)
     .map(({ href, heading }) => ({ href, label: plainText(heading) ?? heading }));
 

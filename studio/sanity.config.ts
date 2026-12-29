@@ -12,6 +12,7 @@ const previewOrigin = /^https?:\/\//.test(previewUrl) ? previewUrl : `https://${
 const SINGLETON_ACTIONS = new Set(["publish", "discardChanges", "restore"]);
 
 const HOME = { title: "Home page", href: "/" };
+const RESUME = { title: "Resume", href: "/resume" };
 const GALLERY = { title: "Gallery", href: "/gallery" };
 
 export default defineConfig({
@@ -36,11 +37,12 @@ export default defineConfig({
         mainDocuments: [
           { route: "/", type: "homePage" },
           { route: "/gallery", type: "gallery" },
+          { route: "/resume", type: "siteSettings" },
         ],
         locations: {
           homePage: { locations: [HOME] },
           gallery: { locations: [GALLERY, HOME] },
-          siteSettings: { locations: [HOME] },
+          siteSettings: { locations: [HOME, RESUME] },
           production: { locations: [GALLERY] },
         },
       },

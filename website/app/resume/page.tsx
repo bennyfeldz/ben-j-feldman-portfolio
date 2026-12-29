@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
+import { Download } from "lucide-react";
+
+import { PdfViewer } from "@/components/pdf-viewer";
+import { getResume } from "@/lib/resume";
+import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
+import { editTarget } from "@/sanity/lib/edit-target";
+import { sanityFetch } from "@/sanity/lib/live";
+import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [{ data: settings }, { data: home }] = await Promise.all([
+    sanityFetch({ query: SITE_SETTINGS_QUERY, stega: false }),
+    sanityFetch({ query: HOME_PAGE_QUERY, stega: false }),
+  ]);
+  if (!getResume(settings?.resumeUrl)) return {};
+
+  const name = plainText(home?.name) ?? DEFAULT_NAME;
+  const title = `Resume | ${name}`;
+  const description = `Resume of ${name}, ${plainText(home?.tagline) ?? DEFAULT_TAGLINE}.`;
+  const images = home?.headshot?.asset ? [shareImage(home.headshot, name)] : undefined;
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/resume" },
+    openGraph: { type: "website", locale: "en_US", siteName: name, url: "/resume", title, description, images },
+    twitter: { card: images ? "summary_large_image" : "summary" },
+  };
+}
+
+export default async function ResumePage() {
+  const { isEnabled: isDraftMode } = await draftMode();
+  const { data: settings } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
+  const resume = getResume(settings?.resumeUrl);
+  if (!resume) notFound();
+
+  return (
+    <main
+      data-sanity={isDraftMode ? editTarget("resume", "siteSettings") : undefined}
+      className="mx-auto w-full max-w-5xl flex-1 px-6 pt-6 pb-12 sm:px-10"
+    >
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-6 lg:mb-12">
+        <h1 className="font-display text-5xl leading-none sm:text-6xl">Resume</h1>
+        <a
+          href={resume.downloadUrl}
+          className="inline-flex min-h-12 items-center gap-3 border-2 border-action bg-action px-6 py-2 text-lg font-semibold text-on-action transition-colors hover:border-action-hover hover:bg-action-hover"
+        >
+          <Download aria-hidden className="size-5" />
+          Download PDF
+        </a>
+      </div>
+      <PdfViewer src={resume.src} />
+    </main>
+  );
+}
