@@ -1,5 +1,5 @@
-import { defineConfig } from "sanity";
-import { media } from "sanity-plugin-media";
+import { defineConfig, type AssetSource } from "sanity";
+import { media, mediaAssetSource } from "sanity-plugin-media";
 import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 
@@ -11,6 +11,8 @@ const previewUrl = process.env.SANITY_STUDIO_PREVIEW_URL || "http://localhost:30
 const previewOrigin = /^https?:\/\//.test(previewUrl) ? previewUrl : `https://${previewUrl}`;
 
 const SINGLETON_ACTIONS = new Set(["publish", "discardChanges", "restore"]);
+
+const onlyMedia = (sources: AssetSource[]) => sources.filter(({ name }) => name === mediaAssetSource.name);
 
 const HOME = { title: "Home page", href: "/" };
 const RESUME = { title: "Resume", href: "/resume" };
@@ -56,6 +58,10 @@ export default defineConfig({
     structureTool({ title: "All content", structure }),
     media(),
   ],
+  form: {
+    image: { assetSources: onlyMedia },
+    file: { assetSources: onlyMedia },
+  },
   releases: { enabled: false },
   scheduledDrafts: { enabled: false },
   document: {

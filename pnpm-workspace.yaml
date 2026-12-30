@@ -14,6 +14,9 @@ overrides:
   minimatch@10: ^11.0.8
   smol-toml@1: 1.9.1
 
+patchedDependencies:
+  sanity-plugin-media@7.1.3: patches/sanity-plugin-media@7.1.3.patch
+
 # Lets the website load the PDF reader that react-pdf uses.
 publicHoistPattern:
   - pdfjs-dist

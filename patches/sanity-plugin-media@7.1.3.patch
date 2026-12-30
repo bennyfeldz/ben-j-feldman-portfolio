@@ -1,0 +1,31 @@
+diff --git a/dist/index.js b/dist/index.js
+index 54546254fc2037a9b618bdd61b5e0b00c95cc710..be758fc14ed43d1e62fa3551a0574369e065b444 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -4249,15 +4249,8 @@ function getDragAssetIds(event) {
+ 		return [];
+ 	}
+ }
+-const getExpandedIdSet = (folderId, byId) => {
+-	let expanded = /* @__PURE__ */ new Set(), cursor = folderId;
+-	for (; cursor;) {
+-		let node = byId[cursor];
+-		if (!node) break;
+-		expanded.add(cursor), cursor = node.parentId;
+-	}
+-	return expanded;
+-}, DropTree = styled(Tree).withConfig({
++// The selected folder goes first so that choosing one redraws the list with every folder open.
++const getExpandedIdSet = (folderId, byId) => new Set([folderId, ...Object.keys(byId)].filter((id) => byId[id])), DropTree = styled(Tree).withConfig({
+ 	displayName: "DropTree",
+ 	componentId: "sc-1s06fj-0"
+ })`[data-drop-target] > [data-ui='TreeItem__box']{box-shadow:inset 0 0 0 2px var(--card-focus-ring-color);}`, ROOT_DROP_TARGET_ID = "__all-assets", FolderHeaderAction = (t0) => {
+@@ -6179,7 +6172,7 @@ function createReduxStore(props) {
+ 				unfiledCount: 0,
+ 				currentFolderId: null,
+ 				currentFolderUnfiled: !1,
+-				panelVisible: !1,
++				panelVisible: !0,
+ 				fetching: !1,
+ 				fetchCount: -1,
+ 				creating: !1,

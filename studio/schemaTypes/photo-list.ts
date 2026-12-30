@@ -2,7 +2,7 @@ import { defineArrayMember, defineField } from "sanity";
 
 import { PhotoListInput } from "../components/photo-list-input";
 
-/** A list of photos that can be uploaded together and dragged into order. */
+/** A list of photos chosen from Media, which can be dragged into order. */
 export const photoList = ({ title, description }: { title: string; description: string }) =>
   defineField({
     name: "photos",
@@ -16,7 +16,7 @@ export const photoList = ({ title, description }: { title: string; description: 
         name: "photo",
         title: "Photo",
         type: "image",
-        options: { hotspot: true },
+        options: { hotspot: true, disableNew: true },
         fields: [
           defineField({
             name: "alt",

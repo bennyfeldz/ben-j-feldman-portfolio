@@ -58,7 +58,7 @@ export const production = defineType({
     }),
     photoList({
       title: "Photos",
-      description: "Shown in the gallery. The first few can also appear on the home page.",
+      description: "The first few can also appear on the home page.",
     }),
   ],
   orderings: [
