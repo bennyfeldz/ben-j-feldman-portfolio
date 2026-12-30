@@ -74,22 +74,41 @@ export function ContactForm({ email }: { email: string }) {
   return (
     <form action={action} className="grid gap-8">
       <Field name="name" label="Name" error={errors?.name}>
-        {(props) => <input {...props} autoComplete="name" maxLength={100} defaultValue={values?.name} />}
+        {(props) => (
+          <input {...props} placeholder="John Smith" autoComplete="name" maxLength={100} defaultValue={values?.name} />
+        )}
       </Field>
       <div className="grid gap-8 sm:grid-cols-2">
         <Field name="email" label="Email" error={errors?.email}>
           {(props) => (
-            <input {...props} type="email" autoComplete="email" maxLength={254} defaultValue={values?.email} />
+            <input
+              {...props}
+              placeholder="name@example.com"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              defaultValue={values?.email}
+            />
           )}
         </Field>
         <Field name="phone" label="Phone" isOptional error={errors?.phone}>
-          {(props) => <input {...props} type="tel" autoComplete="tel" maxLength={40} defaultValue={values?.phone} />}
+          {(props) => (
+            <input
+              {...props}
+              placeholder="(123) 456-7890"
+              type="tel"
+              autoComplete="tel"
+              maxLength={40}
+              defaultValue={values?.phone}
+            />
+          )}
         </Field>
       </div>
       <Field name="message" label="Message" error={errors?.message}>
         {({ className, ...props }) => (
           <textarea
             {...props}
+            placeholder="I have an inquiry about..."
             maxLength={MESSAGE_LIMIT}
             defaultValue={values?.message}
             className={`${className} field-sizing-content min-h-40 resize-none`}
