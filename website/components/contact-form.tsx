@@ -66,7 +66,7 @@ export function ContactForm({ email }: { email: string }) {
     return (
       <div ref={focusOnShow} tabIndex={-1} className="outline-none">
         <h2 className="font-display text-5xl leading-none sm:text-6xl">Message sent</h2>
-        <p className="mt-4 text-lg">Thanks for reaching out. I&apos;ll reply by email.</p>
+        <p className="mt-4 text-lg">Thanks for reaching out. I&apos;ll reply as soon as possible.</p>
       </div>
     );
   }
