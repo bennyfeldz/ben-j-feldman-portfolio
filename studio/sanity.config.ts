@@ -48,7 +48,7 @@ export default defineConfig({
           homePage: { locations: [HOME] },
           gallery: { locations: [GALLERY, HOME] },
           siteSettings: { locations: [HOME, RESUME, CONTACT] },
-          production: { locations: [GALLERY] },
+          production: { locations: [RESUME, GALLERY] },
           videos: { locations: [VIDEOS] },
         },
       },

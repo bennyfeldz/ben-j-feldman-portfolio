@@ -439,11 +439,32 @@ export type HOME_PAGE_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: ../website/sanity/lib/queries.ts
+// Variable: CREDITS_QUERY
+// Query: *[_type == "production" && defined(title)] | order(year desc, month desc, title asc){    _id,    title,    role,    format,    company  }
+export type CREDITS_QUERY_RESULT = Array<{
+  _id: string;
+  title: string;
+  role: string | null;
+  format:
+    | "Commercial"
+    | "Film"
+    | "Music Video"
+    | "Short Film"
+    | "Stage Production"
+    | "Student Film"
+    | "TV"
+    | "Web Series"
+    | null;
+  company: string | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    phone,\n    contactHeading,\n    contactIntro,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage,\n    otherNames,\n    birthplace,\n    basedIn,\n    school,\n    otherProfiles\n  }\n': SITE_SETTINGS_QUERY_RESULT;
     '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, company, month, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "production" && defined(title)] | order(year desc, month desc, title asc){\n    _id,\n    title,\n    role,\n    format,\n    company\n  }\n': CREDITS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

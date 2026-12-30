@@ -16,7 +16,7 @@ You can also find everything in a list under **All content**:
 | ----------------- | ----------------------------------------------------------------------------------------- |
 | Home page         | Name, headshot, tagline, intro, link text and reels                                       |
 | Gallery           | Photos                                                                                    |
-| Shows and films   | Title, role, location and date, used to group photos                                      |
+| Shows and films   | Title, role, location and date, used for the resume credits and to group photos           |
 | Videos            | YouTube channel link, used to show the latest videos                                      |
 | Contact and links | Email, phone, contact page, resume, social links, and how Google shows and recognizes you |
 

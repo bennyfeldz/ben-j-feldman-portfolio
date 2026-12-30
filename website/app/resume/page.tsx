@@ -3,6 +3,7 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
 
+import { Credits } from "@/components/credits";
 import { JsonLd } from "@/components/json-ld";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { getResume } from "@/lib/resume";
@@ -10,7 +11,7 @@ import { pageSchema } from "@/lib/schema";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
-import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
+import { CREDITS_QUERY, HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [{ data: settings }, { data: home }] = await Promise.all([
@@ -35,9 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ResumePage() {
   const { isEnabled: isDraftMode } = await draftMode();
-  const [{ data: settings }, { data: home }] = await Promise.all([
+  const [{ data: settings }, { data: home }, { data: credits }] = await Promise.all([
     sanityFetch({ query: SITE_SETTINGS_QUERY }),
     sanityFetch({ query: HOME_PAGE_QUERY }),
+    sanityFetch({ query: CREDITS_QUERY }),
   ]);
   const resume = getResume(settings?.resumeUrl);
   if (!resume) notFound();
@@ -58,6 +60,7 @@ export default async function ResumePage() {
           Download PDF
         </a>
       </div>
+      <Credits credits={credits} />
       <PdfViewer src={resume.src} />
     </main>
   );
