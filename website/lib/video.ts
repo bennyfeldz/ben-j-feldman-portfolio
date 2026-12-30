@@ -5,7 +5,7 @@ const CHANNEL_PATH = /^\/(@[^/]+|channel\/UC[\w-]{22}|(c|user)\/[^/]+)/;
 /** The player address for a YouTube video ID, or null if the ID isn't valid. */
 export function youtubeEmbed(id?: string | null) {
   if (!id || !YOUTUBE_ID.test(id)) return null;
-  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1`;
 }
 
 function vimeoEmbed(path: string[], hashParam: string | null) {

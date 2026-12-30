@@ -3,11 +3,18 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
 
+import { startWithoutCaptions } from "@/lib/captions";
+
 type Props = { title: string; label?: string; embedUrl: string; isFlipped?: boolean; children?: React.ReactNode };
 
 const focusPlayer = (player: HTMLIFrameElement | null) => {
   player?.focus();
 };
+
+function openReel(player: HTMLIFrameElement) {
+  player.focus();
+  return startWithoutCaptions(player);
+}
 
 /** A video cover that plays when pressed. With a label, it's a blob that opens into a rectangle. */
 export function VideoPlayer({ title, label, embedUrl, isFlipped = false, children }: Props) {
@@ -42,7 +49,7 @@ export function VideoPlayer({ title, label, embedUrl, isFlipped = false, childre
       </button>
       {isPlaying && (
         <iframe
-          ref={focusPlayer}
+          ref={label ? openReel : focusPlayer}
           src={embedUrl}
           title={title}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
