@@ -1,25 +1,27 @@
+import Link from "next/link";
+
 import { Logo } from "@/components/logo";
 
 type SocialLink = { _key: string; label?: string | null; url?: string | null };
-type Props = { name: string; email?: string; emailLabel: string; socialLinks?: SocialLink[] | null };
+type Props = { name: string; contactLink: { href: string; label: string } | null; socialLinks?: SocialLink[] | null };
 
 const LINK = "inline-block py-1.5 text-lg font-semibold decoration-2 underline-offset-4 hover:underline";
 
 /** Initials linking home, contact and social links, the copyright line and the website credit. */
-export function SiteFooter({ name, email, emailLabel, socialLinks }: Props) {
+export function SiteFooter({ name, contactLink, socialLinks }: Props) {
   const links = (socialLinks ?? []).filter(({ label, url }) => label && url);
 
   return (
     <footer className="mx-auto mt-10 w-full max-w-7xl px-6 pb-8 sm:px-10">
       <div className="flex flex-col justify-between gap-x-12 gap-y-5 border-t-2 border-ink pt-8 lg:flex-row lg:items-center">
         <Logo name={name} className="self-start" />
-        {(email || links.length > 0) && (
+        {(contactLink || links.length > 0) && (
           <ul className="flex flex-wrap gap-x-8 lg:justify-end">
-            {email && (
+            {contactLink && (
               <li>
-                <a href={`mailto:${email}`} className={LINK}>
-                  {emailLabel}
-                </a>
+                <Link href={contactLink.href} className={LINK}>
+                  {contactLink.label}
+                </Link>
               </li>
             )}
             {links.map(({ _key, label, url }) => (

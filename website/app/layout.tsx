@@ -9,6 +9,7 @@ import NextTopLoader from "nextjs-toploader";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getContact } from "@/lib/contact";
 import { getResume } from "@/lib/resume";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, plainText, SITE_URL } from "@/lib/site";
@@ -38,7 +39,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const { reels, gallery } = getSections(home);
   const resume = getResume(settings?.resumeUrl);
-  const links = [reels, gallery, resume && { href: resume.href, heading: "Resume" }]
+  const contact = getContact(settings);
+  const links = [reels, gallery, resume && { href: resume.href, heading: "Resume" }, contact]
     .filter((section) => section !== null)
     .map(({ href, heading }) => ({ href, label: plainText(heading) ?? heading }));
 
@@ -58,8 +60,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {children}
         <SiteFooter
           name={name}
-          email={plainText(settings?.email)}
-          emailLabel={home?.contactLabel || "Email me"}
+          contactLink={contact && { href: contact.href, label: home?.contactLabel || "Email me" }}
           socialLinks={settings?.socialLinks}
         />
 

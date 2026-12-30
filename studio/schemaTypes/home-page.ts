@@ -66,7 +66,7 @@ export const homePage = defineType({
     }),
     defineField({
       name: "contactLabel",
-      title: "Email link text",
+      title: "Contact link text",
       type: "string",
       description: "Hidden until you add an email in Contact and links.",
       initialValue: "Email me",

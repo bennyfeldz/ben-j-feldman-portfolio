@@ -4,6 +4,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings"][0]{
     _updatedAt,
     email,
+    contactHeading,
+    contactIntro,
     "resumeUrl": resume.asset->url,
     socialLinks[]{_key, label, url},
     searchTitle,

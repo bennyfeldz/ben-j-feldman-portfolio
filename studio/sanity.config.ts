@@ -14,6 +14,7 @@ const SINGLETON_ACTIONS = new Set(["publish", "discardChanges", "restore"]);
 
 const HOME = { title: "Home page", href: "/" };
 const RESUME = { title: "Resume", href: "/resume" };
+const CONTACT = { title: "Contact", href: "/contact" };
 const GALLERY = { title: "Gallery", href: "/gallery" };
 
 export default defineConfig({
@@ -39,11 +40,12 @@ export default defineConfig({
           { route: "/", type: "homePage" },
           { route: "/gallery", type: "gallery" },
           { route: "/resume", type: "siteSettings" },
+          { route: "/contact", type: "siteSettings" },
         ],
         locations: {
           homePage: { locations: [HOME] },
           gallery: { locations: [GALLERY, HOME] },
-          siteSettings: { locations: [HOME, RESUME] },
+          siteSettings: { locations: [HOME, RESUME, CONTACT] },
           production: { locations: [GALLERY] },
         },
       },

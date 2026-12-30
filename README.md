@@ -12,12 +12,12 @@ Everything on the site is edited in the Studio. No code needed.
 
 You can also find everything in a list under **All content**:
 
-| Page              | What's there                                                  |
-| ----------------- | ------------------------------------------------------------- |
-| Home page         | Name, headshot, tagline, intro, link text and reels           |
-| Gallery           | Photos                                                        |
-| Shows and films   | Title, role, location and date, used to group photos          |
-| Contact and links | Email, resume, social links, and how the site looks on Google |
+| Page              | What's there                                                                |
+| ----------------- | --------------------------------------------------------------------------- |
+| Home page         | Name, headshot, tagline, intro, link text and reels                         |
+| Gallery           | Photos                                                                      |
+| Shows and films   | Title, role, location and date, used to group photos                        |
+| Contact and links | Email, contact page, resume, social links, and how the site looks on Google |
 
 The **Media** tab shows every photo and file you've uploaded.
 
@@ -37,6 +37,18 @@ The site runs at http://localhost:3000 and the Studio at http://localhost:3333.
 
 To use **Edit website** locally, create a Viewer token that can read drafts at https://sanity.io/manage and add it to
 `website/.env.local` as `SANITY_API_READ_TOKEN`.
+
+### Contact Form
+
+Messages from the contact page are sent with [Resend](https://resend.com) to the email in **Contact and links**.
+
+1. In Resend, verify `benjfeldman.com`, which messages are sent from.
+2. Create a template with the alias `portfolio-contact` and the subject `Message from {{{SENDER_NAME}}}`, using
+   the HTML in `website/emails/contact-message.html`. Add the variables `SENDER_NAME`, `SENDER_EMAIL` and `MESSAGE`,
+   then publish it.
+3. Create an API key with sending access and add it to `website/.env.local` as `RESEND_API_KEY`.
+
+To get the messages yourself while testing, set `CONTACT_FORM_RECIPIENT` to your email. Leave it out on the live site.
 
 ## Project Structure
 
@@ -63,4 +75,5 @@ The site's colors are at the top of `website/app/globals.css`, and the Studio's 
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the site's address and `NEXT_PUBLIC_SANITY_STUDIO_URL` to the Studio's.
 2. Set `SANITY_STUDIO_PREVIEW_URL` to the site's address when deploying the Studio.
-3. Add the site's address to the CORS origins at https://sanity.io/manage, with credentials allowed.
+3. Set `RESEND_API_KEY` for the contact form.
+4. Add the site's address to the CORS origins at https://sanity.io/manage, with credentials allowed.

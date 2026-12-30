@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { getContact } from "@/lib/contact";
 import { getResume } from "@/lib/resume";
 import { getSections } from "@/lib/sections";
 import { SITE_URL } from "@/lib/site";
@@ -16,5 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL, lastModified: edited.at(-1) },
     ...(getSections(home).gallery ? [{ url: `${SITE_URL}/gallery`, lastModified: home?.gallery?._updatedAt }] : []),
     ...(getResume(settings?.resumeUrl) ? [{ url: `${SITE_URL}/resume`, lastModified: settings?._updatedAt }] : []),
+    ...(getContact(settings) ? [{ url: `${SITE_URL}/contact`, lastModified: settings?._updatedAt }] : []),
   ];
 }

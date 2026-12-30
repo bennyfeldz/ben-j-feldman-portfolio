@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
+
+import { ContactForm } from "@/components/contact-form";
+import { getContact } from "@/lib/contact";
+import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
+import { editTarget } from "@/sanity/lib/edit-target";
+import { sanityFetch } from "@/sanity/lib/live";
+import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [{ data: settings }, { data: home }] = await Promise.all([
+    sanityFetch({ query: SITE_SETTINGS_QUERY, stega: false }),
+    sanityFetch({ query: HOME_PAGE_QUERY, stega: false }),
+  ]);
+  const contact = getContact(settings);
+  if (!contact) return {};
+
+  const name = plainText(home?.name) ?? DEFAULT_NAME;
+  const title = `${contact.heading} | ${name}`;
+  const description =
+    plainText(settings?.contactIntro) ?? `Contact ${name}, ${plainText(home?.tagline) ?? DEFAULT_TAGLINE}.`;
+  const images = home?.headshot?.asset ? [shareImage(home.headshot, name)] : undefined;
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: contact.href },
+    openGraph: { type: "website", locale: "en_US", siteName: name, url: contact.href, title, description, images },
+    twitter: { card: images ? "summary_large_image" : "summary" },
+  };
+}
+
+export default async function ContactPage() {
+  const { isEnabled: isDraftMode } = await draftMode();
+  const { data: settings } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
+  const contact = getContact(settings);
+  if (!contact) notFound();
+
+  return (
+    <main className="mx-auto grid w-full max-w-7xl flex-1 content-start gap-x-20 gap-y-10 px-6 pt-6 pb-12 sm:px-10 lg:grid-cols-[2fr_3fr] lg:pt-12">
+      <div>
+        <h1
+          data-sanity={isDraftMode ? editTarget("contactHeading", "siteSettings") : undefined}
+          className="font-display text-7xl leading-none text-balance sm:text-8xl"
+        >
+          {contact.heading}
+        </h1>
+        {settings?.contactIntro && (
+          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-pretty whitespace-pre-line">
+            {settings.contactIntro}
+          </p>
+        )}
+        <p className="mt-6 text-lg">
+          <a
+            href={`mailto:${contact.email}`}
+            className="font-semibold wrap-anywhere underline decoration-2 underline-offset-4"
+          >
+            {contact.email}
+          </a>
+        </p>
+      </div>
+      <ContactForm email={contact.email} />
+    </main>
+  );
+}

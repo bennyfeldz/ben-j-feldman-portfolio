@@ -8,10 +8,12 @@ import { JsonLd } from "@/components/json-ld";
 import { PageSection } from "@/components/page-section";
 import { PosterName } from "@/components/poster-name";
 import { ReelSection } from "@/components/reel-section";
+import { getContact } from "@/lib/contact";
 import { getResume } from "@/lib/resume";
 import { profileSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
+import { FILL_LINK } from "@/lib/styles";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -38,9 +40,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const LINK =
-  "relative isolate px-2 py-1.5 text-lg font-semibold sm:text-xl transition-colors duration-300 before:absolute before:inset-x-0 before:bottom-0 before:-z-10 before:h-[3px] before:bg-(--bar) before:transition-[height,background-color] before:duration-300 hover:text-on-block hover:before:h-full hover:before:bg-block focus-visible:text-on-block focus-visible:before:h-full focus-visible:before:bg-block motion-reduce:before:transition-none";
-
 export default async function Home() {
   const { isEnabled: isDraftMode } = await draftMode();
   const [{ data: settings }, { data: home }] = await Promise.all([
@@ -50,7 +49,7 @@ export default async function Home() {
 
   const name = home?.name || DEFAULT_NAME;
   const headshot = home?.headshot?.asset ? home.headshot : null;
-  const email = plainText(settings?.email);
+  const contact = getContact(settings);
   const resume = getResume(settings?.resumeUrl);
   const { demo, voiceover, gallery } = getSections(home);
 
@@ -82,15 +81,15 @@ export default async function Home() {
             </p>
           )}
 
-          {(email || resume) && (
+          {(contact || resume) && (
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 max-sm:text-center max-sm:*:flex-1 sm:-ml-2">
-              {email && (
-                <a href={`mailto:${email}`} className={LINK}>
+              {contact && (
+                <Link href={contact.href} className={FILL_LINK}>
                   {home?.contactLabel || "Email me"}
-                </a>
+                </Link>
               )}
               {resume && (
-                <Link href={resume.href} className={LINK}>
+                <Link href={resume.href} className={FILL_LINK}>
                   {home?.resumeLabel || "View resume"}
                 </Link>
               )}

@@ -18,6 +18,19 @@ export const siteSettings = defineType({
       name: "email",
       title: "Email",
       type: "email",
+      description: "Contact page messages go here.",
+    }),
+    defineField({
+      name: "contactHeading",
+      title: "Contact page heading",
+      type: "string",
+      placeholder: "Contact",
+    }),
+    defineField({
+      name: "contactIntro",
+      title: "Contact page intro",
+      type: "text",
+      rows: 3,
     }),
     defineField({
       name: "resume",
