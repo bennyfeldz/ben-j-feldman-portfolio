@@ -87,7 +87,6 @@ export async function sendMessage(_previous: ContactState, form: FormData): Prom
       },
     };
     const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send(payload, {
-      // Stops a repeated click or retry from sending the same message twice.
       idempotencyKey: `contact/${createHash("sha256").update(JSON.stringify(payload)).digest("hex")}`,
     });
     if (error) throw new Error(error.message);

@@ -1,5 +1,6 @@
 type Props = { schema: object | object[] };
 
+// Escaping < stops text from the Studio closing the script tag early.
 const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 
 /** Structured data for search engines. */

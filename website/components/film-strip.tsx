@@ -11,7 +11,6 @@ const SECONDS_PER_LENGTH = 9;
 
 const aspectRatio = ({ width, height }: Photo) => width / height;
 
-/** Repeats a short set of photos until the film is wider than the screen. */
 function fillFilm(photos: Photo[]) {
   const length = photos.reduce((total, photo) => total + aspectRatio(photo), 0);
   const repeats = Math.max(1, Math.ceil(MIN_LENGTH / length));

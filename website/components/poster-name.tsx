@@ -2,7 +2,7 @@ import { plainText } from "@/lib/site";
 
 type Props = { name: string; editTarget?: string };
 
-/** Roughly how wide a word is, counted in average letters. */
+// Roughly how wide a word is, counted in average letters.
 const wordWidth = (word: string) =>
   [...word].reduce((width, letter) => width + (/[mw]/i.test(letter) ? 1.5 : /[ijl.,'’]/i.test(letter) ? 0.55 : 1), 0);
 

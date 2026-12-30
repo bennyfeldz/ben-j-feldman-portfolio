@@ -3,7 +3,7 @@ const MAX_PER_WINDOW = 3;
 
 const sends = new Map<string, number[]>();
 
-/** Counts a send and says whether this visitor has sent too many in the last 10 minutes. */
+/** Records a send, or returns true if the visitor has already reached the limit. */
 export function isOverLimit(visitor: string) {
   const now = Date.now();
   for (const [key, times] of sends) {

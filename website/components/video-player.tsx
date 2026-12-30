@@ -9,7 +9,7 @@ const focusPlayer = (player: HTMLIFrameElement | null) => {
   player?.focus();
 };
 
-/** A blob-shaped picture with a title and play button. Pressing it opens the shape into a rectangle and plays the video. */
+/** A blob-shaped video cover that opens into a rectangle and plays when pressed. */
 export function VideoPlayer({ title, label, embedUrl, isFlipped = false, children }: Props) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);

@@ -4,7 +4,6 @@
 /* A phone held sideways. */
 @custom-variant short (@media (max-height: 30rem));
 
-/* The site's palette. */
 @theme static {
   --color-silver: #d1d1d1;
   --color-mist: #dbdbdb;
@@ -13,7 +12,6 @@
   --color-charcoal: #4c4c4c;
 }
 
-/* How the palette is used in light and dark mode. */
 :root {
   color-scheme: light;
   --page: var(--color-mist);
@@ -85,7 +83,6 @@
   }
 }
 
-/* The movie poster lettering used for headings. */
 @utility font-display {
   font-family: var(--font-sofia), Impact, sans-serif;
   font-weight: 800;
@@ -98,7 +95,6 @@
   }
 }
 
-/* A line and soft shadow under the header that fade in once the page scrolls. */
 @utility lift-on-scroll {
   border-bottom: 2px solid var(--ink);
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
@@ -117,7 +113,7 @@
   }
 }
 
-/* Blob outlines for the reels, and the rectangle they open into. All three need the same number of curves to animate. */
+/* These three shapes need the same number of curves to animate between each other. */
 @utility clip-blob {
   clip-path: shape(
     from 11% 13%,
@@ -172,7 +168,7 @@
   );
 }
 
-/* The rounded holes along the edges of a film strip, showing the page through them. */
+/* Painted the page color to look like holes in the film. */
 @utility film-holes {
   background-color: var(--page);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Crect x='6' width='16' height='24' rx='4'/%3E%3C/svg%3E");
@@ -180,7 +176,6 @@
   mask-repeat: round no-repeat;
 }
 
-/* The same holes running down a strip. */
 @utility film-holes-down {
   background-color: var(--page);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40'%3E%3Crect y='10' width='24' height='20' rx='5'/%3E%3C/svg%3E");
@@ -192,7 +187,7 @@
   animation-play-state: paused;
 }
 
-/* The gallery photo growing into the full-screen view and back. */
+/* The name must match TRANSITION_NAME in photo-gallery.tsx. */
 ::view-transition-group(photo) {
   animation-duration: 400ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);

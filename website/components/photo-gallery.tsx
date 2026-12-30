@@ -91,7 +91,6 @@ export function PhotoGallery({ photos }: Props) {
     slidingTo.current = null;
   };
 
-  // Swiping makes the photo nearest the middle the current one.
   const handleScroll = ({ currentTarget }: React.UIEvent<HTMLElement>) => {
     if (openIndex === null || !slides.current) return;
 
@@ -101,6 +100,7 @@ export function PhotoGallery({ photos }: Props) {
     );
     const nearest = distances.indexOf(Math.min(...distances));
 
+    // Photos passed on the way to a chosen one don't count as current.
     if (slidingTo.current === null) setOpenIndex(nearest);
     else if (slidingTo.current === nearest) slidingTo.current = null;
   };

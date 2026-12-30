@@ -10,7 +10,6 @@ export default defineCliConfig({
   },
   typegen: {
     enabled: false,
-    // Folders that contain Sanity queries.
     path: ["../website/app/**/*.{ts,tsx}", "../website/components/**/*.{ts,tsx}", "../website/sanity/**/*.{ts,tsx}"],
     schema: "schema.json",
     generates: "../website/sanity.types.ts",

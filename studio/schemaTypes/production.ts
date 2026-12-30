@@ -14,7 +14,6 @@ const FORMATS = [
   "Music Video",
 ];
 
-/** Sorts shows and films with the latest at the top. */
 export const NEWEST_FIRST: SortOrderingItem[] = [
   { field: "year", direction: "desc" },
   { field: "month", direction: "desc" },

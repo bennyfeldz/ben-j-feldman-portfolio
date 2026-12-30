@@ -2,10 +2,11 @@ import type { Photo } from "@/lib/photos";
 
 type Props = { photos: Photo[]; current?: Photo };
 
-/** The show a photo is from. Every caption shares one space, so the photo above never moves. */
+/** The show or film a photo is from. */
 export function PhotoCaption({ photos, current }: Props) {
   const productions = new Map(photos.flatMap(({ production }) => (production ? [[production.id, production]] : [])));
 
+  // Every caption shares one space, so the photo above never moves.
   return (
     <div className="grid flex-1">
       {[...productions.values()].map(({ id, title, details }) => {
