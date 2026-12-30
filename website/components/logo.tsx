@@ -11,7 +11,7 @@ export function Logo({ name, className = "" }: Props) {
 
   return (
     <HomeLink
-      aria-label={`${name}, home page`}
+      aria-label={`${letters === name ? name : `${letters}, ${name}`}, home page`}
       className={`group relative font-display text-5xl leading-none ${className}`}
     >
       {letters}
