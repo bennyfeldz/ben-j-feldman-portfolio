@@ -81,4 +81,4 @@ the live site deploys, the Studio is updated too. Preview deploys leave it alone
 2. Add the variables from `website/.env.example`, leaving out `CONTACT_FORM_RECIPIENT`. Set `NEXT_PUBLIC_SITE_URL` to the
    site's address and `NEXT_PUBLIC_SANITY_STUDIO_URL` to the Studio's.
 3. Create a Deploy Studio token at https://sanity.io/manage and add it as `SANITY_AUTH_TOKEN`, for Production only.
-4. Add the site's address to the CORS origins at https://sanity.io/manage, with credentials allowed.
+4. Add the site's address to the CORS origins at https://sanity.io/manage, without allowing credentials.

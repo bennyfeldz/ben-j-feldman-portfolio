@@ -1,6 +1,29 @@
 import type { NextConfig } from "next";
 
+// The Studio shows the site in its "Edit website" tab. No other site can.
+const STUDIO_ORIGINS = ["https://benjfeldman.sanity.studio", "https://www.sanity.io"];
+if (process.env.NODE_ENV === "development") STUDIO_ORIGINS.push("http://localhost:3333");
+
+const CONTENT_SECURITY_POLICY = [
+  `frame-ancestors 'self' ${STUDIO_ORIGINS.join(" ")}`,
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      ],
+    },
+  ],
   // PDFs come through the site because Sanity only shares them with approved domains.
   rewrites: async () => [
     {
