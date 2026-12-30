@@ -13,6 +13,7 @@ const CONTENT_SECURITY_POLICY = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  allowedDevOrigins: ["192.168.*.*"],
   headers: async () => [
     {
       source: "/:path*",
