@@ -9,6 +9,7 @@ import { PdfViewer } from "@/components/pdf-viewer";
 import { getResume } from "@/lib/resume";
 import { pageSchema } from "@/lib/schema";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
+import { FILL_LINK } from "@/lib/styles";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
 import { CREDITS_QUERY, HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -62,6 +63,12 @@ export default async function ResumePage() {
       </div>
       <Credits credits={credits} />
       <PdfViewer src={resume.src} />
+      <a
+        href={resume.downloadUrl}
+        className={`${FILL_LINK} mx-auto mt-10 block w-fit text-center max-sm:w-full lg:mt-14`}
+      >
+        Download PDF
+      </a>
     </main>
   );
 }
