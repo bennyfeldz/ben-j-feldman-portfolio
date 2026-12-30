@@ -32,7 +32,7 @@ export function FilmStrip({ photos, label }: Props) {
           alt=""
           width={photo.width}
           height={photo.height}
-          sizes={`${Math.ceil(aspectRatio(photo) * 24)}rem`}
+          sizes={`(min-width: 640px) ${Math.ceil(aspectRatio(photo) * 24)}rem, ${Math.ceil(aspectRatio(photo) * 14)}rem`}
           className="mr-2 h-56 w-auto max-w-none rounded-sm bg-steel brightness-50 transition-[filter] group-hover:brightness-35 sm:mr-3 sm:h-96"
         />
       ))}

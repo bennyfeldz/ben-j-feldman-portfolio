@@ -30,6 +30,12 @@ function panelPosition({ width, height, focus }: Photo) {
   return `${x} ${y}`;
 }
 
+function thumbnailSizes({ width, height }: Photo, isLazy: boolean) {
+  const ratio = width / height;
+  // Tall photos usually share a row on phones. Browsers that know "auto" measure the space instead.
+  return `${isLazy ? "auto, " : ""}(min-width: 640px) ${Math.ceil(ratio * 24)}rem, ${ratio < 1 ? 60 : 100}vw`;
+}
+
 /** Photos in rows, added as you scroll, each opening a larger view that slides between them. */
 export function PhotoGallery({ photos }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -163,8 +169,9 @@ export function PhotoGallery({ photos }: Props) {
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                sizes={`(min-width: 640px) ${Math.ceil((photo.width / photo.height) * 24)}rem, 100vw`}
+                sizes={thumbnailSizes(photo, index >= FIRST_ROW)}
                 loading={index < FIRST_ROW ? "eager" : "lazy"}
+                fetchPriority={index < FIRST_ROW ? "high" : undefined}
                 {...(photo.preview ? { placeholder: "blur" as const, blurDataURL: photo.preview } : {})}
                 className="h-auto w-full"
               />

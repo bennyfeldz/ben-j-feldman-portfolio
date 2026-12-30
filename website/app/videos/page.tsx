@@ -73,6 +73,7 @@ export default async function VideosPage() {
                     alt=""
                     fill
                     preload={index === 0}
+                    fetchPriority={index === 0 ? "high" : undefined}
                     sizes={
                       index === 0
                         ? "(min-width: 1024px) 50rem, 100vw"

@@ -27,6 +27,7 @@ export function Headshot({ image, preview, name, editTarget }: Props) {
           height={HEIGHT}
           sizes="(min-width: 640px) min(28rem, 38vw), 90vw"
           preload
+          fetchPriority="high"
           {...(preview ? { placeholder: "blur" as const, blurDataURL: preview } : {})}
           className="relative size-full object-cover object-top"
         />
