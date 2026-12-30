@@ -35,7 +35,7 @@ export function VideoPlayer({ title, label, embedUrl, isFlipped = false, childre
           <span
             className={`grid shrink-0 place-items-center rounded-full bg-sky text-on-block outline-offset-4 outline-white transition-transform group-hover:scale-110 group-focus-visible:outline-3 motion-reduce:transition-none ${label ? "size-14 sm:size-16" : "size-11"}`}
           >
-            <Play aria-hidden className={`translate-x-0.5 fill-current ${label ? "size-6 sm:size-7" : "size-5"}`} />
+            <Play aria-hidden className={`translate-x-px fill-current ${label ? "size-6 sm:size-7" : "size-5"}`} />
           </span>
           {label && <span className="font-display text-4xl leading-none text-balance sm:text-5xl">{label}</span>}
         </span>
