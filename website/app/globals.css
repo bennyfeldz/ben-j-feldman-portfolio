@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* A phone held sideways. */
+@custom-variant short (@media (max-height: 30rem));
 
 /* The site's palette. */
 @theme static {

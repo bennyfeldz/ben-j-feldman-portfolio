@@ -5,29 +5,30 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { flushSync } from "react-dom";
 
+import { PhotoCaption } from "@/components/photo-caption";
 import type { Photo } from "@/lib/photos";
 import { withTransition } from "@/lib/view-transition";
 
 type Props = { photos: Photo[] };
 
 const TRANSITION_NAME = "photo";
-const CONTROL = "grid size-12 cursor-pointer place-items-center";
+const CONTROL = "grid size-12 cursor-pointer place-items-center aria-disabled:cursor-default aria-disabled:opacity-30";
 
-/** Photos in rows, each opening a larger view. */
+/** Photos in rows, each opening a larger view that slides between them. */
 export function PhotoGallery({ photos }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const slides = useRef<HTMLUListElement>(null);
+  const slidingTo = useRef<number | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [smallSrc, setSmallSrc] = useState<string>();
+  const [smallSrcs, setSmallSrcs] = useState<(string | undefined)[]>([]);
   const openPhoto = openIndex === null ? undefined : photos[openIndex];
 
   const thumbnail = (index: number) => list.current?.children[index]?.querySelector("img");
 
-  // The small photo stands in until the large one loads.
-  const show = (index: number) => {
-    setSmallSrc(thumbnail(index)?.currentSrc);
-    setOpenIndex(index);
-  };
+  const slideTo = (index: number, behavior?: ScrollBehavior) =>
+    slides.current?.children[index]?.scrollIntoView({ inline: "center", block: "nearest", behavior });
 
   const open = async (index: number) => {
     const from = thumbnail(index);
@@ -35,8 +36,13 @@ export function PhotoGallery({ photos }: Props) {
 
     await withTransition(() => {
       if (from) from.style.viewTransitionName = "";
-      flushSync(() => show(index));
+      flushSync(() => {
+        setSmallSrcs(photos.map(({ preview }, photo) => thumbnail(photo)?.currentSrc || preview));
+        setOpenIndex(index);
+      });
       dialog.current?.showModal();
+      slideTo(index, "instant");
+      strip.current?.focus({ preventScroll: true });
     });
   };
 
@@ -64,13 +70,39 @@ export function PhotoGallery({ photos }: Props) {
     if (!dialog.current?.open) setOpenIndex(null);
   };
 
-  const step = (by: number) => {
-    if (openIndex !== null) show((openIndex + by + photos.length) % photos.length);
+  const goTo = (index: number) => {
+    if (!photos[index] || index === openIndex) return;
+    slidingTo.current = index;
+    setOpenIndex(index);
+    slideTo(index);
   };
 
-  const handleKeyDown = ({ key }: React.KeyboardEvent) => {
-    if (key === "ArrowLeft") step(-1);
-    if (key === "ArrowRight") step(1);
+  const step = (by: number) => {
+    if (openIndex !== null) goTo(openIndex + by);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  };
+
+  const handleSwipeStart = () => {
+    slidingTo.current = null;
+  };
+
+  // Swiping makes the photo nearest the middle the current one.
+  const handleScroll = ({ currentTarget }: React.UIEvent<HTMLElement>) => {
+    if (openIndex === null || !slides.current) return;
+
+    const middle = currentTarget.scrollLeft + currentTarget.clientWidth / 2;
+    const distances = Array.from(slides.current.children as HTMLCollectionOf<HTMLElement>, (slide) =>
+      Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle)
+    );
+    const nearest = distances.indexOf(Math.min(...distances));
+
+    if (slidingTo.current === null) setOpenIndex(nearest);
+    else if (slidingTo.current === nearest) slidingTo.current = null;
   };
 
   return (
@@ -110,58 +142,80 @@ export function PhotoGallery({ photos }: Props) {
         onKeyDown={handleKeyDown}
         className="dark m-0 h-dvh max-h-none w-screen max-w-none bg-page text-ink open:flex open:flex-col"
       >
-        <div className="flex items-center justify-between p-3">
-          <p aria-live="polite" className="pl-3 font-semibold">
-            {openIndex !== null && `${openIndex + 1} of ${photos.length}`}
-          </p>
+        <div className="flex justify-end p-3 short:absolute short:right-0 short:z-10">
           <button type="button" aria-label="Close" onClick={close} className={CONTROL}>
             <X aria-hidden className="size-7" />
           </button>
         </div>
 
-        <div className="@container-size mx-4 grid min-h-0 flex-1 place-items-center">
-          {openPhoto && (
-            <Image
-              key={openPhoto.key}
-              src={openPhoto.src}
-              alt={openPhoto.alt}
-              width={openPhoto.width}
-              height={openPhoto.height}
-              sizes="100vw"
-              loading="eager"
-              style={
-                {
-                  "--ratio": openPhoto.width / openPhoto.height,
-                  backgroundImage: smallSrc && `url("${smallSrc}")`,
-                  viewTransitionName: TRANSITION_NAME,
-                } as React.CSSProperties
-              }
-              className="h-auto w-[min(100cqw,100cqh*var(--ratio))] bg-cover"
-            />
-          )}
+        <div className="@container-size min-h-0 flex-1 short:mt-4">
+          <div
+            ref={strip}
+            tabIndex={-1}
+            onScroll={handleScroll}
+            onWheel={handleSwipeStart}
+            onPointerDown={handleSwipeStart}
+            className="relative flex h-full snap-x snap-mandatory [scrollbar-width:none] items-center overflow-x-auto overscroll-x-contain outline-none motion-safe:scroll-smooth"
+          >
+            <ul ref={slides} className="flex w-max items-center gap-3 sm:gap-6">
+              {openIndex !== null &&
+                photos.map((photo, index) => {
+                  const isCurrent = index === openIndex;
+
+                  return (
+                    <li
+                      key={photo.key}
+                      aria-hidden={!isCurrent}
+                      onClick={() => goTo(index)}
+                      style={{ "--ratio": photo.width / photo.height } as React.CSSProperties}
+                      className="w-(--width) shrink-0 snap-center snap-always [--width:min(100cqw-4rem,100cqh*var(--ratio))] first:ml-[calc(50cqw-var(--width)/2)] last:mr-[calc(50cqw-var(--width)/2)] sm:[--width:min(100cqw-11rem,100cqh*var(--ratio))]"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        sizes="100vw"
+                        loading={Math.abs(index - openIndex) <= 1 ? "eager" : "lazy"}
+                        style={{
+                          backgroundImage: smallSrcs[index] && `url("${smallSrcs[index]}")`,
+                          viewTransitionName: isCurrent ? TRANSITION_NAME : undefined,
+                        }}
+                        className={`h-auto w-full bg-cover transition-[opacity,scale,transform-origin] duration-500 motion-reduce:transition-none ${isCurrent ? "" : "scale-90 cursor-pointer opacity-35"} ${index < openIndex ? "origin-right" : "origin-left"}`}
+                      />
+                    </li>
+                  );
+                })}
+            </ul>
+          </div>
         </div>
 
-        {photos.some(({ production }) => production) && (
-          <div className="min-h-21 px-4 pt-3 text-center">
-            <p className="font-semibold">{openPhoto?.production?.title}</p>
-            {openPhoto?.production?.details.map((line) => (
-              <p key={line} className="text-soft-ink">
-                {line}
-              </p>
-            ))}
-          </div>
-        )}
-
-        <div className="flex min-h-6 justify-center gap-6 p-3">
-          {photos.length > 1 && (
-            <>
-              <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className={CONTROL}>
+        <div className="flex flex-col justify-between gap-x-10 gap-y-4 p-6 sm:flex-row sm:items-end sm:px-10 short:py-4">
+          <PhotoCaption photos={photos} current={openPhoto} />
+          {openIndex !== null && photos.length > 1 && (
+            <div className="-mx-3 -mb-3 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                aria-label="Previous photo"
+                aria-disabled={openIndex === 0}
+                onClick={() => step(-1)}
+                className={CONTROL}
+              >
                 <ChevronLeft aria-hidden className="size-8" />
               </button>
-              <button type="button" aria-label="Next photo" onClick={() => step(1)} className={CONTROL}>
+              <p aria-live="polite" className="min-w-20 text-center font-semibold tabular-nums">
+                {openIndex + 1} of {photos.length}
+              </p>
+              <button
+                type="button"
+                aria-label="Next photo"
+                aria-disabled={openIndex === photos.length - 1}
+                onClick={() => step(1)}
+                className={CONTROL}
+              >
                 <ChevronRight aria-hidden className="size-8" />
               </button>
-            </>
+            </div>
           )}
         </div>
       </dialog>
