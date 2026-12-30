@@ -12,7 +12,7 @@ import { getContact } from "@/lib/contact";
 import { getResume } from "@/lib/resume";
 import { profileSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
-import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
+import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText } from "@/lib/site";
 import { FILL_LINK } from "@/lib/styles";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -28,15 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const fallbackTitle = `${name} | ${plainText(home?.tagline) ?? DEFAULT_TAGLINE}`;
   const title = plainText(settings?.searchTitle) ?? fallbackTitle;
   const description = plainText(settings?.searchDescription) ?? plainText(home?.intro);
-  const photo = settings?.shareImage?.asset ? settings.shareImage : home?.headshot;
-  const images = photo?.asset ? [shareImage(photo, name)] : undefined;
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: "/" },
-    openGraph: { type: "website", locale: "en_US", siteName: name, url: "/", title, description, images },
-    twitter: { card: images ? "summary_large_image" : "summary" },
+    openGraph: { type: "website", locale: "en_US", siteName: name, url: "/", title, description },
+    twitter: { card: "summary_large_image" },
   };
 }
 

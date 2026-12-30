@@ -130,10 +130,10 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "shareImage",
-      title: "Preview photo",
+      title: "Home page preview image",
       type: "image",
       fieldset: "search",
-      description: "Defaults to your headshot.",
+      description: "Defaults to your headshot, name and tagline.",
       options: { hotspot: true },
     }),
     defineField({

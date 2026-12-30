@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
 import { getContact } from "@/lib/contact";
 import { pageSchema } from "@/lib/schema";
-import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
+import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -26,14 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = `${contact.heading} | ${name}`;
   const description =
     plainText(settings?.contactIntro) ?? `Contact ${name}, ${plainText(home?.tagline) ?? DEFAULT_TAGLINE}.`;
-  const images = home?.headshot?.asset ? [shareImage(home.headshot, name)] : undefined;
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: contact.href },
-    openGraph: { type: "website", locale: "en_US", siteName: name, url: contact.href, title, description, images },
-    twitter: { card: images ? "summary_large_image" : "summary" },
+    openGraph: { type: "website", locale: "en_US", siteName: name, url: contact.href, title, description },
+    twitter: { card: "summary_large_image" },
   };
 }
 

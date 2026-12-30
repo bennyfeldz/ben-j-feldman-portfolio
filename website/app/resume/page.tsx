@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { getResume } from "@/lib/resume";
 import { pageSchema } from "@/lib/schema";
-import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
+import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText } from "@/lib/site";
 import { FILL_LINK } from "@/lib/styles";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -24,14 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const title = `Resume | ${name}`;
   const description = `Resume of ${name}, ${plainText(home?.tagline) ?? DEFAULT_TAGLINE}.`;
-  const images = home?.headshot?.asset ? [shareImage(home.headshot, name)] : undefined;
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: "/resume" },
-    openGraph: { type: "website", locale: "en_US", siteName: name, url: "/resume", title, description, images },
-    twitter: { card: images ? "summary_large_image" : "summary" },
+    openGraph: { type: "website", locale: "en_US", siteName: name, url: "/resume", title, description },
+    twitter: { card: "summary_large_image" },
   };
 }
 

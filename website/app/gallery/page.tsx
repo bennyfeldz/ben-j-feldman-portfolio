@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { mixShows } from "@/lib/photos";
 import { pageSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
-import { DEFAULT_NAME, plainText, shareImage } from "@/lib/site";
+import { DEFAULT_NAME, plainText } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
@@ -20,16 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const title = `${gallery.heading} | ${name}`;
   const description = `Photos of ${name}.`;
-  const cover = [...(home?.shows ?? []), home?.gallery]
-    .flatMap((group) => group?.photos ?? [])
-    .find((photo) => photo.asset);
-  const images = cover ? [shareImage(cover, name)] : undefined;
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: "/gallery" },
-    openGraph: { type: "website", locale: "en_US", siteName: name, url: "/gallery", title, description, images },
+    openGraph: { type: "website", locale: "en_US", siteName: name, url: "/gallery", title, description },
     twitter: { card: "summary_large_image" },
   };
 }

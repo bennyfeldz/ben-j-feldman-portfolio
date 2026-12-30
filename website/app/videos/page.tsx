@@ -8,7 +8,7 @@ import { VideoPlayer } from "@/components/video-player";
 import { getChannelVideos } from "@/lib/channel-videos";
 import { pageSchema, videoSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
-import { DEFAULT_NAME, plainText, shareImage } from "@/lib/site";
+import { DEFAULT_NAME, plainText } from "@/lib/site";
 import { FILL_LINK } from "@/lib/styles";
 import { videoStill } from "@/lib/video-still";
 import { editTarget } from "@/sanity/lib/edit-target";
@@ -26,14 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const title = `${videos.heading} | ${name}`;
   const description = `The latest YouTube videos from ${name}.`;
-  const images = home?.headshot?.asset ? [shareImage(home.headshot, name)] : undefined;
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: videos.href },
-    openGraph: { type: "website", locale: "en_US", siteName: name, url: videos.href, title, description, images },
-    twitter: { card: images ? "summary_large_image" : "summary" },
+    openGraph: { type: "website", locale: "en_US", siteName: name, url: videos.href, title, description },
+    twitter: { card: "summary_large_image" },
   };
 }
 

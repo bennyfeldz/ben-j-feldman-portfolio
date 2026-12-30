@@ -9,8 +9,6 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:30
 export const DEFAULT_NAME = "Your name";
 export const DEFAULT_TAGLINE = "Actor and voiceover artist";
 
-const SHARE_WIDTH = 1200;
-const SHARE_HEIGHT = 630;
 // Where a face usually is in a tall photo, for photos with no focus point set in the Studio.
 const FACE = { x: 0.5, y: 0.4, width: 1, height: 1 };
 
@@ -27,6 +25,12 @@ export function initials(name: string) {
     .join("");
 }
 
+const wordWidth = (word: string) =>
+  [...word].reduce((width, letter) => width + (/[mw]/i.test(letter) ? 1.5 : /[ijl.,'’]/i.test(letter) ? 0.55 : 1), 0);
+
+/** Roughly how wide the longest word is, counted in average letters. */
+export const longestWord = (text: string) => Math.max(...text.split(/\s+/).map(wordWidth));
+
 /** The address of an image cropped around its focus point. */
 export const cropImage = (source: ImageWithFocus, width: number, height: number) =>
   urlForImage({ ...source, hotspot: source.hotspot ?? FACE } as SanityImageSource)
@@ -34,13 +38,3 @@ export const cropImage = (source: ImageWithFocus, width: number, height: number)
     .height(height)
     .fit("crop")
     .url();
-
-/** An image cropped for link previews. */
-export function shareImage(source: ImageWithFocus, alt: string) {
-  return {
-    url: cropImage(source, SHARE_WIDTH, SHARE_HEIGHT),
-    width: SHARE_WIDTH,
-    height: SHARE_HEIGHT,
-    alt,
-  };
-}
