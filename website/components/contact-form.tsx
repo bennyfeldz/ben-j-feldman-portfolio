@@ -106,9 +106,11 @@ export function ContactForm({ email }: { email: string }) {
         >
           {isSending ? "Sending…" : "Send message"}
         </button>
-        {status === "failed" && !isSending && (
+        {(status === "failed" || status === "limited") && !isSending && (
           <p role="alert" className="font-semibold">
-            Your message didn&apos;t send. Try again, or email me at{" "}
+            {status === "limited"
+              ? "You've sent a few messages already. Try again in 10 minutes, or email me at"
+              : "Your message didn't send. Try again, or email me at"}{" "}
             <a href={`mailto:${email}`} className="underline underline-offset-4">
               {email}
             </a>

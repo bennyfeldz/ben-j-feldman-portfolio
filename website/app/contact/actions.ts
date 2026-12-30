@@ -1,16 +1,18 @@
 "use server";
 
 import { createHash } from "node:crypto";
+import { headers } from "next/headers";
 import { Resend } from "resend";
 
 import { getContact, MESSAGE_LIMIT } from "@/lib/contact";
+import { isOverLimit } from "@/lib/rate-limit";
 import { client } from "@/sanity/lib/client";
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
 type Fields = { name: string; email: string; phone: string; message: string };
 
 export type ContactState = {
-  status: "idle" | "sent" | "invalid" | "failed";
+  status: "idle" | "sent" | "invalid" | "limited" | "failed";
   values?: Fields;
   errors?: Partial<Fields>;
 };
@@ -27,6 +29,11 @@ const read = (form: FormData, field: string) => {
 
 const toHtml = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replace(/\r?\n/g, "<br>");
+
+// Vercel sets this header itself, so visitors can't fake it.
+async function visitorAddress() {
+  return (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+}
 
 function findErrors({ name, email, phone, message }: Fields) {
   const errors: Partial<Fields> = {};
@@ -59,6 +66,7 @@ export async function sendMessage(_previous: ContactState, form: FormData): Prom
   };
   const errors = findErrors(values);
   if (Object.keys(errors).length > 0) return { status: "invalid", values, errors };
+  if (isOverLimit(await visitorAddress())) return { status: "limited", values };
 
   try {
     const contact = getContact(await client.fetch(SITE_SETTINGS_QUERY));

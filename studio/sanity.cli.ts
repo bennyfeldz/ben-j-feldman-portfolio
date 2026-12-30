@@ -4,6 +4,7 @@ import { dataset, projectId } from "./project";
 
 export default defineCliConfig({
   api: { projectId, dataset },
+  studioHost: "benjfeldman",
   deployment: {
     autoUpdates: true,
   },
