@@ -192,3 +192,33 @@
   animation-duration: 400ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
+
+/* The gallery filter: photos that stay glide into place, and the rest shrink away or grow in. */
+::view-transition-group(.tile) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(.tile):only-child {
+  animation: tile-away 200ms ease-in both;
+}
+
+::view-transition-new(.tile):only-child {
+  animation: tile-away 300ms ease-in 150ms reverse both;
+}
+
+@keyframes tile-away {
+  to {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+/* The filter buttons switch at once, because their text is unreadable halfway through a fade. */
+::view-transition-old(filters) {
+  display: none;
+}
+
+::view-transition-new(filters) {
+  animation: none;
+}

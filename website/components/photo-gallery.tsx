@@ -112,8 +112,8 @@ export function PhotoGallery({ photos }: Props) {
           <li
             key={photo.key}
             data-sanity={photo.editTarget}
-            style={{ "--ratio": photo.width / photo.height } as React.CSSProperties}
-            className="max-w-full grow-[calc(var(--ratio)*100)] basis-[calc(var(--ratio)*11rem)] sm:basis-[calc(var(--ratio)*13rem)] lg:basis-[calc(var(--ratio)*18rem)]"
+            style={{ "--ratio": photo.width / photo.height, "--tile": `tile-${photo.key}` } as React.CSSProperties}
+            className="max-w-full grow-[calc(var(--ratio)*100)] basis-[calc(var(--ratio)*11rem)] in-data-filtering:[view-transition-class:tile] in-data-filtering:[view-transition-name:var(--tile)] sm:basis-[calc(var(--ratio)*13rem)] lg:basis-[calc(var(--ratio)*18rem)]"
           >
             <button
               type="button"
