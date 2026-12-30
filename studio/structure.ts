@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { CogIcon } from "@sanity/icons/Cog";
 import { HomeIcon } from "@sanity/icons/Home";
 import { ImagesIcon } from "@sanity/icons/Images";
+import { PlayIcon } from "@sanity/icons/Play";
 import { VideoIcon } from "@sanity/icons/Video";
 import type { StructureBuilder, StructureResolver } from "sanity/structure";
 
@@ -11,9 +12,10 @@ type Singleton = { type: string; title: string; icon: ComponentType };
 
 const HOME_PAGE: Singleton = { type: "homePage", title: "Home page", icon: HomeIcon };
 const GALLERY: Singleton = { type: "gallery", title: "Gallery", icon: ImagesIcon };
+const VIDEOS: Singleton = { type: "videos", title: "Videos", icon: PlayIcon };
 const SITE_SETTINGS: Singleton = { type: "siteSettings", title: "Contact and links", icon: CogIcon };
 
-const SINGLETONS = [HOME_PAGE, GALLERY, SITE_SETTINGS];
+const SINGLETONS = [HOME_PAGE, GALLERY, VIDEOS, SITE_SETTINGS];
 
 /** Whether a document type has only one document. */
 export const isSingleton = (type: string) => SINGLETONS.some((singleton) => singleton.type === type);
@@ -32,5 +34,6 @@ export const structure: StructureResolver = (S) =>
         .title("Shows and films")
         .icon(VideoIcon)
         .child(S.documentTypeList("production").title("Shows and films").defaultOrdering(NEWEST_FIRST)),
+      singletonItem(S, VIDEOS),
       singletonItem(S, SITE_SETTINGS),
     ]);

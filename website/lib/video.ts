@@ -1,7 +1,9 @@
 const YOUTUBE_ID = /^[\w-]{11}$/;
 const YOUTUBE_PATHS = ["embed", "live", "shorts"];
+const CHANNEL_PATH = /^\/(@[^/]+|channel\/UC[\w-]{22}|(c|user)\/[^/]+)/;
 
-function youtubeEmbed(id?: string | null) {
+/** The player address for a YouTube video ID, or null if the ID isn't valid. */
+export function youtubeEmbed(id?: string | null) {
   if (!id || !YOUTUBE_ID.test(id)) return null;
   return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
 }
@@ -30,4 +32,13 @@ export function videoEmbedUrl(link?: string | null) {
   }
   if (host === "vimeo.com") return vimeoEmbed(path, url.searchParams.get("h"));
   return null;
+}
+
+/** The address of a YouTube channel, or null if the link isn't to one. */
+export function channelUrl(link?: string | null) {
+  if (!link || !URL.canParse(link)) return null;
+
+  const { hostname, pathname } = new URL(link);
+  const path = pathname.match(CHANNEL_PATH)?.[0];
+  return path && /^((www|m)\.)?youtube\.com$/.test(hostname) ? `https://www.youtube.com${path}` : null;
 }

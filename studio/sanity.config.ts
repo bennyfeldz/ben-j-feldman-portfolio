@@ -16,6 +16,7 @@ const HOME = { title: "Home page", href: "/" };
 const RESUME = { title: "Resume", href: "/resume" };
 const CONTACT = { title: "Contact", href: "/contact" };
 const GALLERY = { title: "Gallery", href: "/gallery" };
+const VIDEOS = { title: "Videos", href: "/videos" };
 
 export default defineConfig({
   name: "default",
@@ -39,6 +40,7 @@ export default defineConfig({
         mainDocuments: [
           { route: "/", type: "homePage" },
           { route: "/gallery", type: "gallery" },
+          { route: "/videos", type: "videos" },
           { route: "/resume", type: "siteSettings" },
           { route: "/contact", type: "siteSettings" },
         ],
@@ -47,6 +49,7 @@ export default defineConfig({
           gallery: { locations: [GALLERY, HOME] },
           siteSettings: { locations: [HOME, RESUME, CONTACT] },
           production: { locations: [GALLERY] },
+          videos: { locations: [VIDEOS] },
         },
       },
     }),

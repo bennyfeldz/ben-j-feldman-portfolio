@@ -77,6 +77,16 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
+export type Videos = {
+  _id: string;
+  _type: "videos";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  channel?: string;
+  heading?: string;
+};
+
 export type ProductionReference = {
   _ref: string;
   _type: "reference";
@@ -296,6 +306,7 @@ export type AllSanitySchemaTypes =
   | SiteSettings
   | SanityImageCrop
   | SanityImageHotspot
+  | Videos
   | ProductionReference
   | Gallery
   | Production
@@ -341,7 +352,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    galleryLinkLabel,    "gallery": *[_type == "gallery"][0]{      _updatedAt,      heading,      photos[]{        _key,        alt,        asset,        crop,        hotspot,        "aspectRatio": asset->metadata.dimensions.aspectRatio,        "preview": asset->metadata.lqip,        production->{_id, title, role, format, company, month, year}      }    }  }
+// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    galleryLinkLabel,    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},    "gallery": *[_type == "gallery"][0]{      _updatedAt,      heading,      photos[]{        _key,        alt,        asset,        crop,        hotspot,        "aspectRatio": asset->metadata.dimensions.aspectRatio,        "preview": asset->metadata.lqip,        production->{_id, title, role, format, company, month, year}      }    }  }
 export type HOME_PAGE_QUERY_RESULT = {
   _updatedAt: string;
   name: string | null;
@@ -380,6 +391,11 @@ export type HOME_PAGE_QUERY_RESULT = {
     } | null;
   } | null;
   galleryLinkLabel: string | null;
+  videos: {
+    _updatedAt: string;
+    channel: string | null;
+    heading: string | null;
+  } | null;
   gallery: {
     _updatedAt: string;
     heading: string | null;
@@ -417,7 +433,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    phone,\n    contactHeading,\n    contactIntro,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage\n  }\n': SITE_SETTINGS_QUERY_RESULT;
-    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, company, month, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, company, month, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

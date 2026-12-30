@@ -28,6 +28,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     demoReel{heading, url, cover},
     voiceoverReel{heading, url, cover},
     galleryLinkLabel,
+    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},
     "gallery": *[_type == "gallery"][0]{
       _updatedAt,
       heading,
