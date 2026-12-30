@@ -14,14 +14,14 @@ You can also find everything in a list under **All content**:
 
 | Page              | What's there                                                  |
 | ----------------- | ------------------------------------------------------------- |
-| Home page         | Name, headshot, tagline, intro, button text and reels         |
+| Home page         | Name, headshot, tagline, intro, link text and reels           |
 | Gallery           | Photos                                                        |
 | Shows and films   | Title, role, location and date, used to group photos          |
 | Contact and links | Email, resume, social links, and how the site looks on Google |
 
 The **Media** tab shows every photo and file you've uploaded.
 
-Buttons, reels, photos and social links appear once they're filled in.
+Reels, photos and links appear once they're filled in.
 
 ## Running It Locally
 
