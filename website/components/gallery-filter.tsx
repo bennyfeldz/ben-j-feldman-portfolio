@@ -13,6 +13,14 @@ const BUTTON = "min-h-11 cursor-pointer border-2 border-ink px-4 py-1.5 font-sem
 const SELECTED = "bg-ink text-page";
 const UNSELECTED = "hover:bg-ink/10";
 
+// Animating only what's on screen keeps a large gallery smooth.
+function markMovingPhotos(gallery: HTMLElement | null) {
+  for (const photo of gallery?.querySelectorAll("li") ?? []) {
+    const { top, bottom } = photo.getBoundingClientRect();
+    photo.toggleAttribute("data-moving", bottom > 0 && top < window.innerHeight);
+  }
+}
+
 /** The gallery, with a button for each show or film that has photos. */
 export function GalleryFilter({ photos }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -34,18 +42,20 @@ export function GalleryFilter({ photos }: Props) {
     const change = ++latestChange.current;
 
     gallery.current?.toggleAttribute("data-filtering", true);
-    await withTransition(() => flushSync(() => setSelectedId(id)));
-    // A quick second click still needs the attribute.
-    if (change === latestChange.current) gallery.current?.toggleAttribute("data-filtering", false);
+    markMovingPhotos(gallery.current);
+    await withTransition(() => {
+      flushSync(() => setSelectedId(id));
+      markMovingPhotos(gallery.current);
+    });
+    // A quick second click still needs the attributes.
+    if (change !== latestChange.current) return;
+    gallery.current?.toggleAttribute("data-filtering", false);
+    gallery.current?.querySelectorAll("[data-moving]").forEach((photo) => photo.removeAttribute("data-moving"));
   };
 
   return (
     <div ref={gallery}>
-      <div
-        role="group"
-        aria-label="Filter by show or film"
-        className="mb-8 flex flex-wrap gap-3 in-data-filtering:[view-transition-name:filters]"
-      >
+      <div role="group" aria-label="Filter by show or film" className="mb-8 flex flex-wrap gap-3">
         {[{ id: null, title: "All" }, ...productions].map(({ id, title }) => {
           const isSelected = id === (selected?.id ?? null);
           return (

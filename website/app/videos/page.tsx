@@ -74,7 +74,11 @@ export default async function VideosPage() {
                     alt=""
                     fill
                     preload={index === 0}
-                    sizes="(min-width: 1024px) 50rem, 100vw"
+                    sizes={
+                      index === 0
+                        ? "(min-width: 1024px) 50rem, 100vw"
+                        : "(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+                    }
                     className="object-cover"
                   />
                 )}

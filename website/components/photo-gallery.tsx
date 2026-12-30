@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { flushSync } from "react-dom";
@@ -12,18 +12,36 @@ import { withTransition } from "@/lib/view-transition";
 type Props = { photos: Photo[] };
 
 const TRANSITION_NAME = "photo";
+const BATCH_SIZE = 24;
+const FIRST_ROW = 4;
 const CONTROL = "grid size-12 cursor-pointer place-items-center aria-disabled:cursor-default aria-disabled:opacity-30";
 
-/** Photos in rows, each opening a larger view that slides between them. */
+/** Photos in rows, added as you scroll, each opening a larger view that slides between them. */
 export function PhotoGallery({ photos }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const end = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const slides = useRef<HTMLUListElement>(null);
   const slidingTo = useRef<number | null>(null);
+  const [shownCount, setShownCount] = useState(BATCH_SIZE);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [smallSrcs, setSmallSrcs] = useState<(string | undefined)[]>([]);
   const openPhoto = openIndex === null ? undefined : photos[openIndex];
+  const hasMore = shownCount < photos.length;
+
+  useEffect(() => {
+    if (!hasMore || !end.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setShownCount(shownCount + BATCH_SIZE);
+      },
+      { rootMargin: "1500px" }
+    );
+    observer.observe(end.current);
+    return () => observer.disconnect();
+  }, [hasMore, shownCount]);
 
   const thumbnail = (index: number) => list.current?.children[index]?.querySelector("img");
 
@@ -47,11 +65,16 @@ export function PhotoGallery({ photos }: Props) {
   };
 
   const close = async () => {
-    const to = openIndex === null ? undefined : thumbnail(openIndex);
+    if (openIndex === null) return dialog.current?.close();
+    let to: HTMLImageElement | null | undefined;
 
     await withTransition(() => {
-      flushSync(() => setOpenIndex(null));
+      flushSync(() => {
+        setOpenIndex(null);
+        setShownCount((count) => Math.max(count, openIndex + BATCH_SIZE));
+      });
       dialog.current?.close();
+      to = thumbnail(openIndex);
       if (!to) return;
       to.style.viewTransitionName = TRANSITION_NAME;
       to.scrollIntoView({ block: "nearest", behavior: "instant" });
@@ -108,12 +131,12 @@ export function PhotoGallery({ photos }: Props) {
   return (
     <>
       <ul ref={list} className="flex flex-wrap gap-3 after:grow-99999 sm:gap-4">
-        {photos.map((photo, index) => (
+        {photos.slice(0, shownCount).map((photo, index) => (
           <li
             key={photo.key}
             data-sanity={photo.editTarget}
             style={{ "--ratio": photo.width / photo.height, "--tile": `tile-${photo.key}` } as React.CSSProperties}
-            className="max-w-full grow-[calc(var(--ratio)*100)] basis-[calc(var(--ratio)*11rem)] in-data-filtering:[view-transition-class:tile] in-data-filtering:[view-transition-name:var(--tile)] sm:basis-[calc(var(--ratio)*13rem)] lg:basis-[calc(var(--ratio)*18rem)]"
+            className="max-w-full grow-[calc(var(--ratio)*100)] basis-[calc(var(--ratio)*11rem)] data-moving:[view-transition-class:tile] data-moving:[view-transition-name:var(--tile)] sm:basis-[calc(var(--ratio)*13rem)] lg:basis-[calc(var(--ratio)*18rem)]"
           >
             <button
               type="button"
@@ -126,7 +149,8 @@ export function PhotoGallery({ photos }: Props) {
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                sizes="(min-width: 640px) 40rem, 100vw"
+                sizes={`(min-width: 640px) ${Math.ceil((photo.width / photo.height) * 24)}rem, 100vw`}
+                loading={index < FIRST_ROW ? "eager" : "lazy"}
                 {...(photo.preview ? { placeholder: "blur" as const, blurDataURL: photo.preview } : {})}
                 className="h-auto w-full"
               />
@@ -134,6 +158,7 @@ export function PhotoGallery({ photos }: Props) {
           </li>
         ))}
       </ul>
+      <div ref={end} />
 
       <dialog
         ref={dialog}

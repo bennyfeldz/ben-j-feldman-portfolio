@@ -214,11 +214,11 @@
   }
 }
 
-/* The filter buttons switch at once, because their text is unreadable halfway through a fade. */
-::view-transition-old(filters) {
-  display: none;
-}
+/* Only the photos animate, so the rest of the page stays clickable. */
+:root:has([data-filtering]) {
+  view-transition-name: none;
 
-::view-transition-new(filters) {
-  animation: none;
+  &::view-transition {
+    pointer-events: none;
+  }
 }
