@@ -25,7 +25,7 @@ Reels, photos and links appear once they're filled in.
 
 ## Running It Locally
 
-You'll need [Node.js](https://nodejs.org) 22 or newer and [pnpm](https://pnpm.io).
+You'll need [Node.js](https://nodejs.org) 22.21 or newer and [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
@@ -48,7 +48,8 @@ Messages from the contact page are sent with [Resend](https://resend.com) to the
    and `SENDER_PHONE` (with the fallback `No phone number given`), then publish it.
 3. Create an API key with sending access and add it to `website/.env.local` as `RESEND_API_KEY`.
 
-To get the messages yourself while testing, set `CONTACT_FORM_RECIPIENT` to your email. Leave it out on the live site.
+> [!TIP]
+> To get the messages yourself while testing, set `CONTACT_FORM_RECIPIENT` to your email. Leave it out on the live site.
 
 ## Project Structure
 
@@ -69,7 +70,7 @@ The site's colors are at the top of `website/app/globals.css`, and the Studio's 
 | `pnpm typecheck`     | Check types                                                |
 | `pnpm format`        | Format every file                                          |
 | `pnpm typegen`       | Update the generated types after changing a field or query |
-| `pnpm deploy:studio` | Publish the Studio by hand                                 |
+| `pnpm deploy:studio` | Publish the Studio by hand (see [Going Live](#going-live)) |
 
 ## Going Live
 
@@ -82,3 +83,10 @@ the live site deploys, the Studio is updated too. Preview deploys leave it alone
    site's address and `NEXT_PUBLIC_SANITY_STUDIO_URL` to the Studio's.
 3. Create a Deploy Studio token at https://sanity.io/manage and add it as `SANITY_AUTH_TOKEN`, for Production only.
 4. Add the site's address to the CORS origins at https://sanity.io/manage, without allowing credentials.
+
+> [!WARNING]
+> If you publish the Studio by hand, include the site's address. Otherwise **Edit website** opens localhost for everyone.
+>
+> ```bash
+> SANITY_STUDIO_PREVIEW_URL=https://benjfeldman.com pnpm deploy:studio
+> ```
