@@ -5,7 +5,11 @@ import { urlForImage } from "@/sanity/lib/image";
 
 type ImageWithFocus = object & { hotspot?: object | null };
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+// Vercel gives its address without the https://.
+const VERCEL_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || (VERCEL_HOST ? `https://${VERCEL_HOST}` : "http://localhost:3000");
 export const DEFAULT_NAME = "Your name";
 export const DEFAULT_TAGLINE = "Actor and voiceover artist";
 
