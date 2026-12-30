@@ -23,7 +23,7 @@ export function SiteFooter({ name, contactLink, agency, socialLinks }: Props) {
       <div className="flex flex-col justify-between gap-x-12 gap-y-5 border-t-2 border-ink pt-8 lg:flex-row lg:items-center">
         <Logo name={name} className="self-start" />
         {(contactLink || links.length > 0) && (
-          <ul className="flex flex-wrap gap-x-8 lg:justify-end">
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-1 md:flex md:flex-wrap lg:justify-end">
             {contactLink && (
               <li>
                 <Link href={contactLink.href} className={LINK}>
@@ -41,7 +41,7 @@ export function SiteFooter({ name, contactLink, agency, socialLinks }: Props) {
           </ul>
         )}
       </div>
-      <div className="mt-6 flex flex-wrap justify-between gap-x-8 gap-y-1 lg:*:first:flex-1 lg:*:last:flex-1 lg:*:last:text-right">
+      <div className="mt-8 flex flex-col justify-between gap-x-8 gap-y-2 lg:mt-6 lg:flex-row lg:*:first:flex-1 lg:*:last:flex-1 lg:*:last:text-right">
         {agency?.name && (
           <p>
             Represented by <AgencyName agency={agency} className={SMALL_LINK} />
