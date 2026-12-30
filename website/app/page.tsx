@@ -6,6 +6,7 @@ import { FilmStrip } from "@/components/film-strip";
 import { Headshot } from "@/components/headshot";
 import { JsonLd } from "@/components/json-ld";
 import { PageSection } from "@/components/page-section";
+import { PosterName } from "@/components/poster-name";
 import { ReelSection } from "@/components/reel-section";
 import { getResume } from "@/lib/resume";
 import { profileSchema } from "@/lib/schema";
@@ -37,10 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const BUTTON =
-  "inline-flex min-h-12 items-center justify-center border-2 px-7 py-2 text-lg font-semibold transition-colors";
-const PRIMARY = "border-sky bg-sky text-on-block hover:border-ink hover:bg-ink hover:text-page";
-const SECONDARY = "border-ink text-ink hover:bg-ink hover:text-page";
+const LINK =
+  "relative isolate px-2 py-1.5 text-lg font-semibold sm:text-xl transition-colors duration-300 before:absolute before:inset-x-0 before:bottom-0 before:-z-10 before:h-[3px] before:bg-(--bar) before:transition-[height,background-color] before:duration-300 hover:text-on-block hover:before:h-full hover:before:bg-block focus-visible:text-on-block focus-visible:before:h-full focus-visible:before:bg-block motion-reduce:before:transition-none";
 
 export default async function Home() {
   const { isEnabled: isDraftMode } = await draftMode();
@@ -50,7 +49,6 @@ export default async function Home() {
   ]);
 
   const name = home?.name || DEFAULT_NAME;
-  const tagline = home?.tagline || DEFAULT_TAGLINE;
   const headshot = home?.headshot?.asset ? home.headshot : null;
   const email = plainText(settings?.email);
   const resume = getResume(settings?.resumeUrl);
@@ -61,14 +59,14 @@ export default async function Home() {
       <JsonLd
         schema={profileSchema({
           name,
-          jobTitle: tagline,
+          jobTitle: home?.tagline || DEFAULT_TAGLINE,
           description: home?.intro,
           headshot,
           socialLinks: settings?.socialLinks,
         })}
       />
 
-      <div className="grid flex-1 items-center gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] xl:gap-x-28">
+      <div className="grid flex-1 items-center gap-x-8 gap-y-8 sm:grid-cols-[auto_minmax(0,1fr)] md:gap-x-12 lg:gap-x-20 xl:gap-x-28">
         <Headshot
           editTarget={isDraftMode ? editTarget("headshot") : undefined}
           image={headshot}
@@ -77,26 +75,22 @@ export default async function Home() {
         />
 
         <div>
-          <h1
-            data-sanity={isDraftMode && !home?.name ? editTarget("name") : undefined}
-            className="font-display text-8xl leading-[0.85] text-balance sm:text-9xl"
-          >
-            {name}
-          </h1>
-          <p className="mt-6 text-2xl text-soft-ink sm:text-3xl">{tagline}</p>
+          <PosterName name={name} editTarget={isDraftMode && !home?.name ? editTarget("name") : undefined} />
           {home?.intro && (
-            <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-pretty whitespace-pre-line">{home.intro}</p>
+            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-pretty whitespace-pre-line lg:mt-8">
+              {home.intro}
+            </p>
           )}
 
           {(email || resume) && (
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 max-sm:text-center max-sm:*:flex-1 sm:-ml-2">
               {email && (
-                <a href={`mailto:${email}`} className={`${BUTTON} ${PRIMARY}`}>
+                <a href={`mailto:${email}`} className={LINK}>
                   {home?.contactLabel || "Email me"}
                 </a>
               )}
               {resume && (
-                <Link href={resume.href} className={`${BUTTON} ${SECONDARY}`}>
+                <Link href={resume.href} className={LINK}>
                   {home?.resumeLabel || "View resume"}
                 </Link>
               )}
