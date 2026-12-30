@@ -2,11 +2,13 @@
 
 The website of Ben J. Feldman, actor and voiceover artist.
 
+Designed and built by [Ravision Tech](https://ravisiontech.com).
+
 ## Editing the Site
 
 Everything on the site is edited in the Studio. No code needed.
 
-1. Open the Studio and sign in.
+1. Open the [Studio](https://benjfeldman.sanity.studio) and sign in.
 2. In **Edit website**, click any text or photo on the page to change it.
 3. Press **Publish** to make the change live.
 
@@ -23,6 +25,9 @@ You can also find everything in a list under **All content**:
 The **Media** tab shows every photo and file you've uploaded.
 
 Reels, photos and links appear once they're filled in.
+
+The picture shown when someone shares a link is made for you, and updates within about an hour of a change. To use your
+own for the home page, add it under **Google and link previews** in **Contact and links**.
 
 ## Running It Locally
 
@@ -59,7 +64,8 @@ website/    # The public site, built with Next.js
 studio/     # The editor, built with Sanity Studio
 ```
 
-The site's colors are at the top of `website/app/globals.css`, and the Studio's fields are in `studio/schemaTypes`.
+The site's colors are at the top of `website/app/globals.css`, and the Studio's fields are in `studio/schemaTypes`. Link
+previews have their own copy of the colors in `website/lib/share-card.tsx`.
 
 ## Commands
 
