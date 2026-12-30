@@ -3,8 +3,10 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { getResume } from "@/lib/resume";
+import { pageSchema } from "@/lib/schema";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -33,7 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ResumePage() {
   const { isEnabled: isDraftMode } = await draftMode();
-  const { data: settings } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
+  const [{ data: settings }, { data: home }] = await Promise.all([
+    sanityFetch({ query: SITE_SETTINGS_QUERY }),
+    sanityFetch({ query: HOME_PAGE_QUERY }),
+  ]);
   const resume = getResume(settings?.resumeUrl);
   if (!resume) notFound();
 
@@ -42,6 +47,7 @@ export default async function ResumePage() {
       data-sanity={isDraftMode ? editTarget("resume", "siteSettings") : undefined}
       className="mx-auto w-full max-w-5xl flex-1 px-6 pt-6 pb-12 sm:px-10"
     >
+      <JsonLd schema={pageSchema(home, { type: "WebPage", path: resume.href, heading: "Resume" })} />
       <div className="mb-8 flex flex-wrap items-center justify-between gap-6 lg:mb-12">
         <h1 className="font-display text-7xl leading-none sm:text-8xl">Resume</h1>
         <a

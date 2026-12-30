@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 
 import { youtubeEmbed } from "@/lib/video";
 
-type ChannelVideo = { id: string; title: string; published: string; embedUrl: string };
+export type ChannelVideo = { id: string; title: string; published: string; embedUrl: string };
 
 const ONE_HOUR = 60 * 60;
 const ONE_WEEK = ONE_HOUR * 24 * 7;

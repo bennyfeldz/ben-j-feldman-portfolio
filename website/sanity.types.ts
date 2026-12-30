@@ -59,6 +59,11 @@ export type SiteSettings = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+  otherNames?: Array<string>;
+  birthplace?: string;
+  basedIn?: string;
+  school?: string;
+  otherProfiles?: Array<string>;
 };
 
 export type SanityImageCrop = {
@@ -326,7 +331,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_type == "siteSettings"][0]{    _updatedAt,    email,    phone,    contactHeading,    contactIntro,    "resumeUrl": resume.asset->url,    socialLinks[]{_key, label, url},    searchTitle,    searchDescription,    shareImage  }
+// Query: *[_type == "siteSettings"][0]{    _updatedAt,    email,    phone,    contactHeading,    contactIntro,    "resumeUrl": resume.asset->url,    socialLinks[]{_key, label, url},    searchTitle,    searchDescription,    shareImage,    otherNames,    birthplace,    basedIn,    school,    otherProfiles  }
 export type SITE_SETTINGS_QUERY_RESULT = {
   _updatedAt: string;
   email: string | null;
@@ -348,6 +353,11 @@ export type SITE_SETTINGS_QUERY_RESULT = {
     crop?: SanityImageCrop;
     _type: "image";
   } | null;
+  otherNames: Array<string> | null;
+  birthplace: string | null;
+  basedIn: string | null;
+  school: string | null;
+  otherProfiles: Array<string> | null;
 } | null;
 
 // Source: ../website/sanity/lib/queries.ts
@@ -432,7 +442,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    phone,\n    contactHeading,\n    contactIntro,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage\n  }\n': SITE_SETTINGS_QUERY_RESULT;
+    '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    phone,\n    contactHeading,\n    contactIntro,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage,\n    otherNames,\n    birthplace,\n    basedIn,\n    school,\n    otherProfiles\n  }\n': SITE_SETTINGS_QUERY_RESULT;
     '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, company, month, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
   }
 }

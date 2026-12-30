@@ -55,15 +55,7 @@ export default async function Home() {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-6 sm:px-10">
-      <JsonLd
-        schema={profileSchema({
-          name,
-          jobTitle: home?.tagline || DEFAULT_TAGLINE,
-          description: home?.intro,
-          headshot,
-          socialLinks: settings?.socialLinks,
-        })}
-      />
+      <JsonLd schema={profileSchema(home, settings)} />
 
       <div className="grid flex-1 items-center gap-x-8 gap-y-8 sm:grid-cols-[auto_minmax(0,1fr)] md:gap-x-12 lg:gap-x-20 xl:gap-x-28">
         <Headshot

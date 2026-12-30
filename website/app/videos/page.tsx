@@ -3,8 +3,10 @@ import { draftMode } from "next/headers";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/json-ld";
 import { VideoPlayer } from "@/components/video-player";
 import { getChannelVideos } from "@/lib/channel-videos";
+import { pageSchema, videoSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, plainText, shareImage } from "@/lib/site";
 import { FILL_LINK } from "@/lib/styles";
@@ -51,6 +53,12 @@ export default async function VideosPage() {
       data-sanity={isDraftMode ? editTarget("channel", "videos") : undefined}
       className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6 pb-12 sm:px-10"
     >
+      <JsonLd
+        schema={[
+          pageSchema(home, { type: "CollectionPage", path: section.href, heading: section.heading }),
+          ...videoSchema(videos),
+        ]}
+      />
       <h1 className="mb-8 font-display text-7xl leading-none text-balance sm:text-8xl lg:mb-12">{section.heading}</h1>
       {videos.length > 0 && (
         <ul className="mb-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mb-14 lg:grid-cols-3">

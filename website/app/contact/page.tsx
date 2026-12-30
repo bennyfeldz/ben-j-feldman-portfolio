@@ -3,7 +3,9 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { ContactForm } from "@/components/contact-form";
+import { JsonLd } from "@/components/json-ld";
 import { getContact } from "@/lib/contact";
+import { pageSchema } from "@/lib/schema";
 import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText, shareImage } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -34,12 +36,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const { isEnabled: isDraftMode } = await draftMode();
-  const { data: settings } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
+  const [{ data: settings }, { data: home }] = await Promise.all([
+    sanityFetch({ query: SITE_SETTINGS_QUERY }),
+    sanityFetch({ query: HOME_PAGE_QUERY }),
+  ]);
   const contact = getContact(settings);
   if (!contact) notFound();
 
   return (
     <main className="mx-auto grid w-full max-w-7xl flex-1 content-start gap-x-20 gap-y-10 px-6 pt-6 pb-12 sm:px-10 lg:grid-cols-[2fr_3fr] lg:pt-12">
+      <JsonLd schema={pageSchema(home, { type: "ContactPage", path: contact.href, heading: contact.heading })} />
       <div>
         <h1
           data-sanity={isDraftMode ? editTarget("contactHeading", "siteSettings") : undefined}

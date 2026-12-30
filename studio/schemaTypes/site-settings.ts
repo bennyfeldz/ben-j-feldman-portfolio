@@ -12,6 +12,12 @@ export const siteSettings = defineType({
       title: "Google and link previews",
       options: { collapsible: true, collapsed: true },
     },
+    {
+      name: "identity",
+      title: "Who you are, for Google",
+      description: "Not shown on the site. Helps Google tell you apart from others with your name.",
+      options: { collapsible: true, collapsed: true },
+    },
   ],
   fields: [
     defineField({
@@ -98,6 +104,45 @@ export const siteSettings = defineType({
       fieldset: "search",
       description: "Defaults to your headshot.",
       options: { hotspot: true },
+    }),
+    defineField({
+      name: "otherNames",
+      title: "Other names you go by",
+      type: "array",
+      fieldset: "identity",
+      description: "Nicknames and past stage names. Leave out names shared with another actor.",
+      of: [defineArrayMember({ type: "string" })],
+      options: { layout: "tags" },
+    }),
+    defineField({
+      name: "birthplace",
+      title: "Birthplace",
+      type: "string",
+      fieldset: "identity",
+      placeholder: "Denver, Colorado",
+    }),
+    defineField({
+      name: "basedIn",
+      title: "Where you're based",
+      type: "string",
+      fieldset: "identity",
+      description: "City only.",
+      placeholder: "Los Angeles, California",
+    }),
+    defineField({
+      name: "school",
+      title: "School",
+      type: "string",
+      fieldset: "identity",
+      placeholder: "University of Southern California",
+    }),
+    defineField({
+      name: "otherProfiles",
+      title: "Other profiles",
+      type: "array",
+      fieldset: "identity",
+      description: "Pages about you that aren't in Social links, like IMDb.",
+      of: [defineArrayMember({ type: "url", validation: (rule) => rule.uri({ scheme: ["https", "http"] }) })],
     }),
   ],
   preview: {

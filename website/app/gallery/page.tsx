@@ -3,6 +3,8 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { GalleryFilter } from "@/components/gallery-filter";
+import { JsonLd } from "@/components/json-ld";
+import { pageSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, plainText, shareImage } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
@@ -40,6 +42,7 @@ export default async function GalleryPage() {
       data-sanity={isDraftMode ? editTarget("photos", "gallery") : undefined}
       className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6 pb-12 sm:px-10"
     >
+      <JsonLd schema={pageSchema(home, { type: "ImageGallery", path: gallery.href, heading: gallery.heading })} />
       <h1 className="mb-8 font-display text-7xl leading-none text-balance sm:text-8xl lg:mb-12">{gallery.heading}</h1>
       <GalleryFilter photos={gallery.photos} />
     </main>

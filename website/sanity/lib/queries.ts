@@ -11,7 +11,12 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     socialLinks[]{_key, label, url},
     searchTitle,
     searchDescription,
-    shareImage
+    shareImage,
+    otherNames,
+    birthplace,
+    basedIn,
+    school,
+    otherProfiles
   }
 `);
 

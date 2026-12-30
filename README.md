@@ -12,13 +12,13 @@ Everything on the site is edited in the Studio. No code needed.
 
 You can also find everything in a list under **All content**:
 
-| Page              | What's there                                                                       |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| Home page         | Name, headshot, tagline, intro, link text and reels                                |
-| Gallery           | Photos                                                                             |
-| Shows and films   | Title, role, location and date, used to group photos                               |
-| Videos            | YouTube channel link, used to show the latest videos                               |
-| Contact and links | Email, phone, contact page, resume, social links, and how the site looks on Google |
+| Page              | What's there                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Home page         | Name, headshot, tagline, intro, link text and reels                                       |
+| Gallery           | Photos                                                                                    |
+| Shows and films   | Title, role, location and date, used to group photos                                      |
+| Videos            | YouTube channel link, used to show the latest videos                                      |
+| Contact and links | Email, phone, contact page, resume, social links, and how Google shows and recognizes you |
 
 The **Media** tab shows every photo and file you've uploaded.
 
@@ -84,6 +84,7 @@ the live site deploys, the Studio is updated too. Preview deploys leave it alone
    site's address and `NEXT_PUBLIC_SANITY_STUDIO_URL` to the Studio's.
 3. Create a Deploy Studio token at https://sanity.io/manage and add it as `SANITY_AUTH_TOKEN`, for Production only.
 4. Add the site's address to the CORS origins at https://sanity.io/manage, without allowing credentials.
+5. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`.
 
 > [!WARNING]
 > If you publish the Studio by hand, include the site's address. Otherwise **Edit website** opens localhost for everyone.
