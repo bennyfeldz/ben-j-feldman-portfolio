@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Photo } from "@/lib/photos";
+import { mixShows, type Photo } from "@/lib/photos";
 
 type Props = { photos: Photo[]; label: string };
 
@@ -19,7 +19,7 @@ function fillFilm(photos: Photo[]) {
 
 /** A length of moving film, with photos as its frames, that links to the gallery. */
 export function FilmStrip({ photos, label }: Props) {
-  const { frames, length } = fillFilm(photos.slice(0, PHOTO_COUNT));
+  const { frames, length } = fillFilm(mixShows(photos).slice(0, PHOTO_COUNT));
 
   // Two identical lengths of film keep the loop seamless.
   const film = [0, 1].map((copy) => (

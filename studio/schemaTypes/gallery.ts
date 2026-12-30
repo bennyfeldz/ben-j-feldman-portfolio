@@ -1,5 +1,7 @@
 import { ImagesIcon } from "@sanity/icons/Images";
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
+
+import { photoList } from "./photo-list";
 
 export const gallery = defineType({
   name: "gallery",
@@ -7,38 +9,9 @@ export const gallery = defineType({
   type: "document",
   icon: ImagesIcon,
   fields: [
-    defineField({
-      name: "photos",
-      title: "Photos",
-      type: "array",
-      description: "Hidden until you add some. The first six also show on the home page.",
-      options: { layout: "grid" },
-      of: [
-        defineArrayMember({
-          name: "photo",
-          title: "Photo",
-          type: "image",
-          options: { hotspot: true },
-          fields: [
-            defineField({
-              name: "production",
-              title: "Show or film",
-              type: "reference",
-              to: [{ type: "production" }],
-            }),
-            defineField({
-              name: "alt",
-              title: "What's in the photo",
-              type: "string",
-              description: "Read aloud to visitors who can't see it.",
-            }),
-          ],
-          preview: {
-            select: { media: "asset", title: "production.title" },
-            prepare: ({ media, title }) => ({ media, title: title || "No show or film" }),
-          },
-        }),
-      ],
+    photoList({
+      title: "Other photos",
+      description: "For photos that aren't from a show or film. Add the rest under Shows and films.",
     }),
     defineField({ name: "heading", title: "Heading", type: "string", placeholder: "Gallery" }),
   ],

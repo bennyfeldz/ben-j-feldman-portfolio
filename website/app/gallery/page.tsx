@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { GalleryFilter } from "@/components/gallery-filter";
 import { JsonLd } from "@/components/json-ld";
+import { mixShows } from "@/lib/photos";
 import { pageSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
 import { DEFAULT_NAME, plainText, shareImage } from "@/lib/site";
@@ -19,7 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const title = `${gallery.heading} | ${name}`;
   const description = `Photos of ${name}.`;
-  const cover = home?.gallery?.photos?.find((photo) => photo.asset);
+  const cover = [...(home?.shows ?? []), home?.gallery]
+    .flatMap((group) => group?.photos ?? [])
+    .find((photo) => photo.asset);
   const images = cover ? [shareImage(cover, name)] : undefined;
 
   return {
@@ -37,6 +40,11 @@ export default async function GalleryPage() {
   const { gallery } = getSections(home);
   if (!gallery) notFound();
 
+  const photos = mixShows(gallery.photos).map((photo) => ({
+    ...photo,
+    editTarget: isDraftMode && photo.production ? editTarget("photos", "production", photo.production.id) : undefined,
+  }));
+
   return (
     <main
       data-sanity={isDraftMode ? editTarget("photos", "gallery") : undefined}
@@ -44,7 +52,7 @@ export default async function GalleryPage() {
     >
       <JsonLd schema={pageSchema(home, { type: "ImageGallery", path: gallery.href, heading: gallery.heading })} />
       <h1 className="mb-8 font-display text-7xl leading-none text-balance sm:text-8xl lg:mb-12">{gallery.heading}</h1>
-      <GalleryFilter photos={gallery.photos} />
+      <GalleryFilter photos={photos} />
     </main>
   );
 }

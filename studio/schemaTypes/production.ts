@@ -2,6 +2,7 @@ import { VideoIcon } from "@sanity/icons/Video";
 import { defineField, defineType, type SortOrderingItem } from "sanity";
 
 import { monthAndYear, MONTHS } from "../../website/lib/months";
+import { photoList } from "./photo-list";
 
 const FORMATS = [
   "Film",
@@ -55,6 +56,10 @@ export const production = defineType({
       fieldset: "date",
       validation: (rule) => rule.integer().min(1900).max(2100),
     }),
+    photoList({
+      title: "Photos",
+      description: "Shown in the gallery. The first few can also appear on the home page.",
+    }),
   ],
   orderings: [
     {
@@ -64,9 +69,10 @@ export const production = defineType({
     },
   ],
   preview: {
-    select: { title: "title", role: "role", format: "format", month: "month", year: "year" },
-    prepare: ({ title, role, format, month, year }) => ({
+    select: { title: "title", role: "role", format: "format", month: "month", year: "year", media: "photos.0.asset" },
+    prepare: ({ title, role, format, month, year, media }) => ({
       title,
+      media,
       subtitle: [role, format, monthAndYear(month, year)].filter(Boolean).join(", "),
     }),
   },

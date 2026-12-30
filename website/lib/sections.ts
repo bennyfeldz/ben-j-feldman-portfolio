@@ -1,4 +1,4 @@
-import { toPhoto, type HomePage } from "@/lib/photos";
+import { getPhotos, type HomePage } from "@/lib/photos";
 import { DEFAULT_NAME, plainText } from "@/lib/site";
 import { channelUrl, videoEmbedUrl } from "@/lib/video";
 
@@ -20,9 +20,7 @@ function toReel(id: string, reel: SanityReel | undefined, defaultHeading: string
 /** The sections and pages that are ready to show. Empty ones are null. */
 export function getSections(home: HomePage) {
   const name = plainText(home?.name) ?? DEFAULT_NAME;
-  const photos = (home?.gallery?.photos ?? [])
-    .map((photo, index) => toPhoto(photo, index, name))
-    .filter((photo) => photo !== null);
+  const photos = getPhotos(home, name);
 
   const demo = toReel("demo-reel", home?.demoReel, "Demo reel");
   const voiceover = toReel("voiceover-reel", home?.voiceoverReel, "Voiceover reel");

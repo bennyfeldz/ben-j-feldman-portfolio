@@ -20,6 +20,16 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
   }
 `);
 
+const PHOTO_FIELDS = `
+  _key,
+  alt,
+  asset,
+  crop,
+  hotspot,
+  "aspectRatio": asset->metadata.dimensions.aspectRatio,
+  "preview": asset->metadata.lqip
+`;
+
 export const HOME_PAGE_QUERY = defineQuery(`
   *[_type == "homePage"][0]{
     _updatedAt,
@@ -37,16 +47,18 @@ export const HOME_PAGE_QUERY = defineQuery(`
     "gallery": *[_type == "gallery"][0]{
       _updatedAt,
       heading,
-      photos[]{
-        _key,
-        alt,
-        asset,
-        crop,
-        hotspot,
-        "aspectRatio": asset->metadata.dimensions.aspectRatio,
-        "preview": asset->metadata.lqip,
-        production->{_id, title, role, format, company, month, year}
-      }
+      photos[]{${PHOTO_FIELDS}}
+    },
+    "shows": *[_type == "production" && defined(title) && count(photos) > 0] | order(year desc, month desc, title asc){
+      _id,
+      _updatedAt,
+      title,
+      role,
+      format,
+      company,
+      month,
+      year,
+      photos[]{${PHOTO_FIELDS}}
     }
   }
 `);

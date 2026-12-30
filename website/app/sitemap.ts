@@ -14,11 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const edited = [home?._updatedAt, settings?._updatedAt].filter((date) => date !== undefined).sort();
 
   const { videos, gallery } = getSections(home);
+  const galleryEdits = [home?.gallery, ...(home?.shows ?? [])].flatMap((group) => group?._updatedAt ?? []).sort();
 
   return [
     { url: SITE_URL, lastModified: edited.at(-1) },
     ...(videos ? [{ url: `${SITE_URL}/videos`, lastModified: home?.videos?._updatedAt }] : []),
-    ...(gallery ? [{ url: `${SITE_URL}/gallery`, lastModified: home?.gallery?._updatedAt }] : []),
+    ...(gallery ? [{ url: `${SITE_URL}/gallery`, lastModified: galleryEdits.at(-1) }] : []),
     ...(getResume(settings?.resumeUrl) ? [{ url: `${SITE_URL}/resume`, lastModified: settings?._updatedAt }] : []),
     ...(getContact(settings) ? [{ url: `${SITE_URL}/contact`, lastModified: settings?._updatedAt }] : []),
   ];

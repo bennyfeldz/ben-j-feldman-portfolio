@@ -111,6 +111,7 @@ export function PhotoGallery({ photos }: Props) {
         {photos.map((photo, index) => (
           <li
             key={photo.key}
+            data-sanity={photo.editTarget}
             style={{ "--ratio": photo.width / photo.height } as React.CSSProperties}
             className="max-w-full grow-[calc(var(--ratio)*100)] basis-[calc(var(--ratio)*11rem)] sm:basis-[calc(var(--ratio)*13rem)] lg:basis-[calc(var(--ratio)*18rem)]"
           >
