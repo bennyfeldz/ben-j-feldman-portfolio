@@ -6,11 +6,17 @@ import { sendMessage } from "@/app/contact/actions";
 import { MESSAGE_LIMIT } from "@/lib/contact";
 import { FILL_LINK } from "@/lib/styles";
 
-type FieldProps = { name: string; label: string; error?: string; children: (props: ControlProps) => React.ReactNode };
+type FieldProps = {
+  name: string;
+  label: string;
+  isOptional?: boolean;
+  error?: string;
+  children: (props: ControlProps) => React.ReactNode;
+};
 type ControlProps = {
   id: string;
   name: string;
-  required: true;
+  required: boolean;
   "aria-invalid"?: true;
   "aria-describedby"?: string;
   className: string;
@@ -18,18 +24,25 @@ type ControlProps = {
 
 const CONTROL = "block w-full rounded-none border-b-[3px] border-(--bar) bg-transparent py-2 text-lg";
 
-function Field({ name, label, error, children }: FieldProps) {
+function Field({ name, label, isOptional = false, error, children }: FieldProps) {
   const errorId = `${name}-error`;
 
   return (
     <div>
       <label htmlFor={name} className="text-lg font-semibold">
-        {label}
+        {label}{" "}
+        {isOptional ? (
+          <span className="text-base font-normal">(optional)</span>
+        ) : (
+          <span aria-hidden className="text-xl leading-none font-bold text-(--bar)">
+            *
+          </span>
+        )}
       </label>
       {children({
         id: name,
         name,
-        required: true,
+        required: !isOptional,
         "aria-invalid": error ? true : undefined,
         "aria-describedby": error ? errorId : undefined,
         className: CONTROL,
@@ -60,14 +73,17 @@ export function ContactForm({ email }: { email: string }) {
 
   return (
     <form action={action} className="grid gap-8">
+      <Field name="name" label="Name" error={errors?.name}>
+        {(props) => <input {...props} autoComplete="name" maxLength={100} defaultValue={values?.name} />}
+      </Field>
       <div className="grid gap-8 sm:grid-cols-2">
-        <Field name="name" label="Name" error={errors?.name}>
-          {(props) => <input {...props} autoComplete="name" maxLength={100} defaultValue={values?.name} />}
-        </Field>
         <Field name="email" label="Email" error={errors?.email}>
           {(props) => (
             <input {...props} type="email" autoComplete="email" maxLength={254} defaultValue={values?.email} />
           )}
+        </Field>
+        <Field name="phone" label="Phone" isOptional error={errors?.phone}>
+          {(props) => <input {...props} type="tel" autoComplete="tel" maxLength={40} defaultValue={values?.phone} />}
         </Field>
       </div>
       <Field name="message" label="Message" error={errors?.message}>

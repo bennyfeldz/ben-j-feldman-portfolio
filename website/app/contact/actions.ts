@@ -7,7 +7,7 @@ import { getContact, MESSAGE_LIMIT } from "@/lib/contact";
 import { client } from "@/sanity/lib/client";
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
-type Fields = { name: string; email: string; message: string };
+type Fields = { name: string; email: string; phone: string; message: string };
 
 export type ContactState = {
   status: "idle" | "sent" | "invalid" | "failed";
@@ -28,11 +28,14 @@ const read = (form: FormData, field: string) => {
 const toHtml = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replace(/\r?\n/g, "<br>");
 
-function findErrors({ name, email, message }: Fields) {
+function findErrors({ name, email, phone, message }: Fields) {
   const errors: Partial<Fields> = {};
   if (!name || name.length > 100) errors.name = "Add your name.";
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email) || email.length > 254) {
     errors.email = "Add an email address I can reply to.";
+  }
+  if (phone && (phone.length > 40 || !/^[^<>&]*$/.test(phone) || phone.replace(/\D/g, "").length < 7)) {
+    errors.phone = "Check your phone number, or leave it blank.";
   }
   if (!message) errors.message = "Write a message.";
   else if (message.length > MESSAGE_LIMIT || toHtml(message).length > TEMPLATE_VALUE_LIMIT) {
@@ -51,6 +54,7 @@ export async function sendMessage(_previous: ContactState, form: FormData): Prom
       .replace(/[<>\s]+/g, " ")
       .trim(),
     email: read(form, "email"),
+    phone: read(form, "phone"),
     message: read(form, "message").replaceAll("\r\n", "\n"),
   };
   const errors = findErrors(values);
@@ -66,7 +70,12 @@ export async function sendMessage(_previous: ContactState, form: FormData): Prom
       replyTo: values.email,
       template: {
         id: TEMPLATE,
-        variables: { SENDER_NAME: values.name, SENDER_EMAIL: values.email, MESSAGE: toHtml(values.message) },
+        variables: {
+          SENDER_NAME: values.name,
+          SENDER_EMAIL: values.email,
+          MESSAGE: toHtml(values.message),
+          ...(values.phone && { SENDER_PHONE: values.phone }),
+        },
       },
     };
     const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send(payload, {

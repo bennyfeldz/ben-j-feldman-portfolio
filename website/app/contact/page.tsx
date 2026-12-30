@@ -60,6 +60,16 @@ export default async function ContactPage() {
             {contact.email}
           </a>
         </p>
+        {contact.phone && (
+          <p className="mt-3 text-lg">
+            <a
+              href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+              className="font-semibold underline decoration-2 underline-offset-4"
+            >
+              {contact.phone}
+            </a>
+          </p>
+        )}
       </div>
       <ContactForm email={contact.email} />
     </main>

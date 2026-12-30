@@ -12,12 +12,12 @@ Everything on the site is edited in the Studio. No code needed.
 
 You can also find everything in a list under **All content**:
 
-| Page              | What's there                                                                |
-| ----------------- | --------------------------------------------------------------------------- |
-| Home page         | Name, headshot, tagline, intro, link text and reels                         |
-| Gallery           | Photos                                                                      |
-| Shows and films   | Title, role, location and date, used to group photos                        |
-| Contact and links | Email, contact page, resume, social links, and how the site looks on Google |
+| Page              | What's there                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Home page         | Name, headshot, tagline, intro, link text and reels                                |
+| Gallery           | Photos                                                                             |
+| Shows and films   | Title, role, location and date, used to group photos                               |
+| Contact and links | Email, phone, contact page, resume, social links, and how the site looks on Google |
 
 The **Media** tab shows every photo and file you've uploaded.
 
@@ -44,8 +44,8 @@ Messages from the contact page are sent with [Resend](https://resend.com) to the
 
 1. In Resend, verify `benjfeldman.com`, which messages are sent from.
 2. Create a template with the alias `portfolio-contact` and the subject `Message from {{{SENDER_NAME}}}`, using
-   the HTML in `website/emails/contact-message.html`. Add the variables `SENDER_NAME`, `SENDER_EMAIL` and `MESSAGE`,
-   then publish it.
+   the HTML in `website/emails/contact-message.html`. Add the variables `SENDER_NAME`, `SENDER_EMAIL`, `MESSAGE`
+   and `SENDER_PHONE` (with the fallback `No phone number given`), then publish it.
 3. Create an API key with sending access and add it to `website/.env.local` as `RESEND_API_KEY`.
 
 To get the messages yourself while testing, set `CONTACT_FORM_RECIPIENT` to your email. Leave it out on the live site.

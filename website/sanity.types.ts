@@ -36,6 +36,7 @@ export type SiteSettings = {
   _updatedAt: string;
   _rev: string;
   email?: string;
+  phone?: string;
   contactHeading?: string;
   contactIntro?: string;
   resume?: {
@@ -314,10 +315,11 @@ export type AllSanitySchemaTypes =
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_type == "siteSettings"][0]{    _updatedAt,    email,    contactHeading,    contactIntro,    "resumeUrl": resume.asset->url,    socialLinks[]{_key, label, url},    searchTitle,    searchDescription,    shareImage  }
+// Query: *[_type == "siteSettings"][0]{    _updatedAt,    email,    phone,    contactHeading,    contactIntro,    "resumeUrl": resume.asset->url,    socialLinks[]{_key, label, url},    searchTitle,    searchDescription,    shareImage  }
 export type SITE_SETTINGS_QUERY_RESULT = {
   _updatedAt: string;
   email: string | null;
+  phone: string | null;
   contactHeading: string | null;
   contactIntro: string | null;
   resumeUrl: string | null;
@@ -414,7 +416,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    contactHeading,\n    contactIntro,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage\n  }\n': SITE_SETTINGS_QUERY_RESULT;
+    '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    phone,\n    contactHeading,\n    contactIntro,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage\n  }\n': SITE_SETTINGS_QUERY_RESULT;
     '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n        _key,\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "aspectRatio": asset->metadata.dimensions.aspectRatio,\n        "preview": asset->metadata.lqip,\n        production->{_id, title, role, format, company, month, year}\n      }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
   }
 }

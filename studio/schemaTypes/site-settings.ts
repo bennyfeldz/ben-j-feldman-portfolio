@@ -21,6 +21,12 @@ export const siteSettings = defineType({
       description: "Contact page messages go here.",
     }),
     defineField({
+      name: "phone",
+      title: "Phone",
+      type: "string",
+      description: "Anyone can see this on the contact page.",
+    }),
+    defineField({
       name: "contactHeading",
       title: "Contact page heading",
       type: "string",
