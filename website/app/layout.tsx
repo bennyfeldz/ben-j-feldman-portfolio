@@ -36,9 +36,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   ]);
   const isDraftMode = (await draftMode()).isEnabled;
   const name = plainText(home?.name) ?? DEFAULT_NAME;
-  const { demo, voiceover, gallery } = getSections(home);
+  const { reels, gallery } = getSections(home);
   const resume = getResume(settings?.resumeUrl);
-  const links = [demo, voiceover, gallery, resume && { href: resume.href, heading: "Resume" }]
+  const links = [reels, gallery, resume && { href: resume.href, heading: "Resume" }]
     .filter((section) => section !== null)
     .map(({ href, heading }) => ({ href, label: plainText(heading) ?? heading }));
 

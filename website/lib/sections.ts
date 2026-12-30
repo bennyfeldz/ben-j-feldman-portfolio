@@ -24,9 +24,13 @@ export function getSections(home: HomePage) {
     .map((photo, index) => toPhoto(photo, index, name))
     .filter((photo) => photo !== null);
 
+  const demo = toReel("demo-reel", home?.demoReel, "Demo reel");
+  const voiceover = toReel("voiceover-reel", home?.voiceoverReel, "Voiceover reel");
+
   return {
-    demo: toReel("demo-reel", home?.demoReel, "Demo reel"),
-    voiceover: toReel("voiceover-reel", home?.voiceoverReel, "Voiceover reel"),
+    demo,
+    voiceover,
+    reels: demo && voiceover ? { href: "/#reels", heading: "Reels" } : (demo ?? voiceover),
     gallery: photos.length
       ? {
           id: "gallery",
