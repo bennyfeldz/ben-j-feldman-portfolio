@@ -14,7 +14,21 @@ type Props = { photos: Photo[] };
 const TRANSITION_NAME = "photo";
 const BATCH_SIZE = 24;
 const FIRST_ROW = 4;
+const PANEL_RATIO = 0.72;
 const CONTROL = "grid size-12 cursor-pointer place-items-center aria-disabled:cursor-default aria-disabled:opacity-30";
+
+function centerOn(focus: number, size: number, frame: number) {
+  if (size <= frame) return "50%";
+  const hidden = (focus * size - frame / 2) / (size - frame);
+  return `${Math.min(Math.max(hidden, 0), 1) * 100}%`;
+}
+
+function panelPosition({ width, height, focus }: Photo) {
+  const ratio = width / height;
+  const x = centerOn(focus.x, Math.max(ratio, PANEL_RATIO), PANEL_RATIO);
+  const y = centerOn(focus.y, Math.max(PANEL_RATIO / ratio, 1), 1);
+  return `${x} ${y}`;
+}
 
 /** Photos in rows, added as you scroll, each opening a larger view that slides between them. */
 export function PhotoGallery({ photos }: Props) {
@@ -130,7 +144,7 @@ export function PhotoGallery({ photos }: Props) {
 
   return (
     <>
-      <ul ref={list} className="flex flex-wrap gap-3 after:grow-99999 sm:gap-4">
+      <ul ref={list} className="flex flex-wrap gap-3 after:grow-99999 after:basis-1/2 sm:gap-4 sm:after:basis-1/3">
         {photos.slice(0, shownCount).map((photo, index) => (
           <li
             key={photo.key}
@@ -181,20 +195,28 @@ export function PhotoGallery({ photos }: Props) {
             onScroll={handleScroll}
             onWheel={handleSwipeStart}
             onPointerDown={handleSwipeStart}
-            className="relative flex h-full snap-x snap-mandatory [scrollbar-width:none] items-center overflow-x-auto overscroll-x-contain outline-none motion-safe:scroll-smooth"
+            className="relative flex h-full snap-x snap-mandatory [scrollbar-width:none] items-center overflow-x-auto overflow-y-hidden overscroll-x-contain outline-none motion-safe:scroll-smooth"
           >
-            <ul ref={slides} className="flex w-max items-center gap-3 sm:gap-6">
+            <ul
+              ref={slides}
+              style={
+                {
+                  "--panel-ratio": PANEL_RATIO,
+                  "--open-ratio": openPhoto && openPhoto.width / openPhoto.height,
+                } as React.CSSProperties
+              }
+              className="flex h-full w-max shrink-0 photo-strip"
+            >
               {openIndex !== null &&
                 photos.map((photo, index) => {
                   const isCurrent = index === openIndex;
+                  const position = panelPosition(photo);
 
                   return (
                     <li
                       key={photo.key}
                       aria-hidden={!isCurrent}
-                      onClick={() => goTo(index)}
-                      style={{ "--ratio": photo.width / photo.height } as React.CSSProperties}
-                      className="w-(--width) shrink-0 snap-center snap-always [--width:min(100cqw-4rem,100cqh*var(--ratio))] first:ml-[calc(50cqw-var(--width)/2)] last:mr-[calc(50cqw-var(--width)/2)] sm:[--width:min(100cqw-11rem,100cqh*var(--ratio))]"
+                      className="flex w-(--slot) shrink-0 snap-center snap-always items-center justify-center"
                     >
                       <Image
                         src={photo.src}
@@ -203,11 +225,18 @@ export function PhotoGallery({ photos }: Props) {
                         height={photo.height}
                         sizes="100vw"
                         loading={Math.abs(index - openIndex) <= 1 ? "eager" : "lazy"}
-                        style={{
-                          backgroundImage: smallSrcs[index] && `url("${smallSrcs[index]}")`,
-                          viewTransitionName: isCurrent ? TRANSITION_NAME : undefined,
-                        }}
-                        className={`h-auto w-full bg-cover transition-[opacity,scale,transform-origin] duration-500 motion-reduce:transition-none ${isCurrent ? "" : "scale-90 cursor-pointer opacity-35"} ${index < openIndex ? "origin-right" : "origin-left"}`}
+                        onClick={() => goTo(index)}
+                        style={
+                          {
+                            "--side": Math.sign(index - openIndex),
+                            "--ratio": photo.width / photo.height,
+                            objectPosition: position,
+                            backgroundPosition: position,
+                            backgroundImage: smallSrcs[index] && `url("${smallSrcs[index]}")`,
+                            viewTransitionName: isCurrent ? TRANSITION_NAME : undefined,
+                          } as React.CSSProperties
+                        }
+                        className={`relative max-w-none shrink-0 photo-slide bg-cover object-cover transition-all duration-500 motion-reduce:transition-none ${isCurrent ? "z-10 h-[calc(var(--width)/var(--ratio))] w-(--width)" : "h-(--panel-height) w-(--panel-width) cursor-pointer opacity-35"}`}
                       />
                     </li>
                   );

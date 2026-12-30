@@ -47,7 +47,7 @@ export function SiteFooter({ name, contactLink, agency, socialLinks }: Props) {
             Represented by <AgencyName agency={agency} className={SMALL_LINK} />
           </p>
         )}
-        <p>
+        <p className="max-lg:order-last">
           © {new Date().getFullYear()} {name}
         </p>
         <p>

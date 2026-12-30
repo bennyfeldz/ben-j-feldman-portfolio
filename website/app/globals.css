@@ -183,6 +183,30 @@
   mask-repeat: no-repeat round;
 }
 
+/* The photo viewer: every photo gets the same space, and the open one pushes the rest outward. */
+@utility photo-strip {
+  --room: 4rem;
+  --gap: 0.75rem;
+  --panel-height: min(80cqh, 80cqw);
+  --panel-width: calc(var(--panel-height) * var(--panel-ratio));
+  --slot: calc(var(--panel-width) + var(--gap));
+  --push: calc((min(100cqw - var(--room), 100cqh * var(--open-ratio)) - var(--panel-width)) / 2);
+  padding-inline: calc(50cqw - var(--slot) / 2);
+
+  @media (width >= 40rem) {
+    --room: 11rem;
+    --gap: 1.5rem;
+  }
+}
+
+/* --side is -1 left of the open photo, 0 when open, and 1 to its right. */
+@utility photo-slide {
+  --width: min(100cqw - var(--room), 100cqh * var(--ratio));
+  transform-origin: calc(50% - var(--side) * 50%) center;
+  transform: translateX(calc(var(--side) * var(--push))) perspective(calc(var(--panel-width) * 3))
+    rotateY(calc(var(--side) * -35deg));
+}
+
 @utility paused {
   animation-play-state: paused;
 }

@@ -21,6 +21,7 @@ export type Photo = {
   alt: string;
   width: number;
   height: number;
+  focus: { x: number; y: number };
   preview?: string;
   production?: Production;
   editTarget?: string;
@@ -39,6 +40,7 @@ function toPhoto(photo: SanityPhoto, index: number, name: string, production?: P
 
   const { top = 0, bottom = 0, left = 0, right = 0 } = photo.crop ?? {};
   const ratio = (photo.aspectRatio * (1 - left - right)) / (1 - top - bottom);
+  const { x = 0.5, y = 0.5 } = photo.hotspot ?? {};
 
   const subject = production ? `${name} in ${plainText(production.title)}` : name;
 
@@ -48,6 +50,7 @@ function toPhoto(photo: SanityPhoto, index: number, name: string, production?: P
     alt: plainText(photo.alt) ?? `${subject}, photo ${index + 1}`,
     width: PHOTO_WIDTH,
     height: Math.round(PHOTO_WIDTH / ratio),
+    focus: { x: (x - left) / (1 - left - right), y: (y - top) / (1 - top - bottom) },
     preview: photo.preview ?? undefined,
     production,
   };
