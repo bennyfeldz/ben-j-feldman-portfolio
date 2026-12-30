@@ -8,22 +8,24 @@ import { JsonLd } from "@/components/json-ld";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { getResume } from "@/lib/resume";
 import { pageSchema } from "@/lib/schema";
-import { DEFAULT_NAME, DEFAULT_TAGLINE, plainText } from "@/lib/site";
+import { DEFAULT_NAME, listTitles, plainText } from "@/lib/site";
 import { FILL_LINK } from "@/lib/styles";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
 import { CREDITS_QUERY, HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [{ data: settings }, { data: home }] = await Promise.all([
+  const [{ data: settings }, { data: home }, { data: credits }] = await Promise.all([
     sanityFetch({ query: SITE_SETTINGS_QUERY, stega: false }),
     sanityFetch({ query: HOME_PAGE_QUERY, stega: false }),
+    sanityFetch({ query: CREDITS_QUERY, stega: false }),
   ]);
   if (!getResume(settings?.resumeUrl)) return {};
 
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const title = `Resume | ${name}`;
-  const description = `Resume of ${name}, ${plainText(home?.tagline) ?? DEFAULT_TAGLINE}.`;
+  const shows = listTitles(credits);
+  const description = shows ? `Acting resume of ${name}, with roles in ${shows}.` : `Acting resume of ${name}.`;
 
   return {
     title: { absolute: title },

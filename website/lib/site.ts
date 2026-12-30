@@ -19,6 +19,13 @@ const FACE = { x: 0.5, y: 0.4, width: 1, height: 1 };
 /** Sanity text with the hidden click-to-edit markers removed. */
 export const plainText = (value?: string | null) => (value ? stegaClean(value).trim() || undefined : undefined);
 
+const TITLE_COUNT = 4;
+const TITLE_LIST = new Intl.ListFormat("en-US");
+
+/** The first few titles as a phrase, such as "Hamlet, Macbeth, and Othello". */
+export const listTitles = (shows: { title?: string | null }[] = []) =>
+  TITLE_LIST.format(shows.flatMap(({ title }) => plainText(title) ?? []).slice(0, TITLE_COUNT));
+
 /** Turns "Ben J. Feldman" into "BJF". Initials are returned unchanged. */
 export function initials(name: string) {
   if (/^[A-Z]{2,4}$/.test(name)) return name;

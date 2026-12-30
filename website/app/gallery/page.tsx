@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { mixShows } from "@/lib/photos";
 import { pageSchema } from "@/lib/schema";
 import { getSections } from "@/lib/sections";
-import { DEFAULT_NAME, plainText } from "@/lib/site";
+import { DEFAULT_NAME, listTitles, plainText } from "@/lib/site";
 import { editTarget } from "@/sanity/lib/edit-target";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
@@ -19,7 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const name = plainText(home?.name) ?? DEFAULT_NAME;
   const title = `${gallery.heading} | ${name}`;
-  const description = `Photos of ${name}.`;
+  const shows = listTitles(home?.shows);
+  const description = shows ? `Photos of ${name} in ${shows}.` : `Photos of ${name}.`;
 
   return {
     title: { absolute: title },

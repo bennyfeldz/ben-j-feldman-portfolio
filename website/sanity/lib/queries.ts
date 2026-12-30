@@ -67,6 +67,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
 export const CREDITS_QUERY = defineQuery(`
   *[_type == "production" && defined(title)] | order(year desc, month desc, title asc){
     _id,
+    _updatedAt,
     title,
     role,
     format,
