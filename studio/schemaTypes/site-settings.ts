@@ -33,6 +33,37 @@ export const siteSettings = defineType({
       description: "Anyone can see this on the contact page.",
     }),
     defineField({
+      name: "agency",
+      title: "Agency",
+      type: "object",
+      description: "Shown on the contact page and at the bottom of every page.",
+      fields: [
+        defineField({
+          name: "name",
+          title: "Name",
+          type: "string",
+          validation: (rule) =>
+            rule.custom((name, { parent }) => {
+              const agency = parent as { url?: string; email?: string } | undefined;
+              return name || !(agency?.url || agency?.email) ? true : "Add a name, or the agency won't show.";
+            }),
+        }),
+        defineField({
+          name: "url",
+          title: "Website",
+          type: "url",
+          placeholder: "https://",
+          validation: (rule) => rule.uri({ scheme: ["https", "http"] }),
+        }),
+        defineField({
+          name: "email",
+          title: "Agent's email",
+          type: "email",
+          description: "Only on the contact page.",
+        }),
+      ],
+    }),
+    defineField({
       name: "contactHeading",
       title: "Contact page heading",
       type: "string",

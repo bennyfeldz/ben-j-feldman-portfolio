@@ -7,7 +7,7 @@ import type { Photo } from "@/lib/photos";
 
 type Props = { photos: Photo[] };
 
-const BUTTON = "min-h-11 cursor-pointer border-2 border-ink px-4 py-1.5 font-semibold transition-colors";
+const BUTTON = "min-h-11 cursor-pointer border-2 border-ink px-4 py-1.5 font-semibold";
 const SELECTED = "bg-ink text-page";
 const UNSELECTED = "hover:bg-ink/10";
 

@@ -61,6 +61,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SiteFooter
           name={name}
           contactLink={contact && { href: contact.href, label: home?.contactLabel || "Email me" }}
+          agency={settings?.agency}
           socialLinks={settings?.socialLinks}
         />
 

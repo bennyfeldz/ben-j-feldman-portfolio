@@ -1,14 +1,21 @@
 import Link from "next/link";
 
+import { AgencyName, type Agency } from "@/components/agency-name";
 import { Logo } from "@/components/logo";
 
 type SocialLink = { _key: string; label?: string | null; url?: string | null };
-type Props = { name: string; contactLink: { href: string; label: string } | null; socialLinks?: SocialLink[] | null };
+type Props = {
+  name: string;
+  contactLink: { href: string; label: string } | null;
+  agency?: Agency | null;
+  socialLinks?: SocialLink[] | null;
+};
 
 const LINK = "inline-block py-1.5 text-lg font-semibold decoration-2 underline-offset-4 hover:underline";
+const SMALL_LINK = "underline underline-offset-4 hover:decoration-2";
 
-/** Initials linking home, contact and social links, the copyright line and the website credit. */
-export function SiteFooter({ name, contactLink, socialLinks }: Props) {
+/** Initials linking home, contact and social links, the agency, the copyright line and the website credit. */
+export function SiteFooter({ name, contactLink, agency, socialLinks }: Props) {
   const links = (socialLinks ?? []).filter(({ label, url }) => label && url);
 
   return (
@@ -34,18 +41,18 @@ export function SiteFooter({ name, contactLink, socialLinks }: Props) {
           </ul>
         )}
       </div>
-      <div className="mt-6 flex flex-wrap justify-between gap-x-8 gap-y-1">
+      <div className="mt-6 flex flex-wrap justify-between gap-x-8 gap-y-1 lg:*:first:flex-1 lg:*:last:flex-1 lg:*:last:text-right">
+        {agency?.name && (
+          <p>
+            Represented by <AgencyName agency={agency} className={SMALL_LINK} />
+          </p>
+        )}
         <p>
           © {new Date().getFullYear()} {name}
         </p>
         <p>
           Website by{" "}
-          <a
-            href="https://ravisiontech.com"
-            target="_blank"
-            rel="noopener"
-            className="underline underline-offset-4 hover:decoration-2"
-          >
+          <a href="https://ravisiontech.com" target="_blank" rel="noopener" className={SMALL_LINK}>
             Ravision Tech
           </a>
         </p>

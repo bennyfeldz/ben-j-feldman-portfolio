@@ -5,6 +5,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     _updatedAt,
     email,
     phone,
+    agency{name, url, email},
     contactHeading,
     contactIntro,
     "resumeUrl": resume.asset->url,
