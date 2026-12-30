@@ -96,10 +96,13 @@
 }
 
 @utility lift-on-scroll {
+  --lift-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
   border-bottom: 2px solid var(--ink);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  box-shadow: var(--lift-shadow);
 
   @supports (animation-timeline: scroll()) {
+    border-color: transparent;
+    box-shadow: 0 4px 12px transparent;
     animation: lift-on-scroll linear both;
     animation-timeline: scroll(root);
     animation-range: 0 4rem;
@@ -107,9 +110,9 @@
 }
 
 @keyframes lift-on-scroll {
-  from {
-    border-color: transparent;
-    box-shadow: 0 4px 12px transparent;
+  to {
+    border-color: var(--ink);
+    box-shadow: var(--lift-shadow);
   }
 }
 
