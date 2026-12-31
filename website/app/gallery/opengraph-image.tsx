@@ -4,7 +4,7 @@ import { mixShows } from "@/lib/photos";
 import { getSections } from "@/lib/sections";
 import { CARD_SIZE, filmCard, jpegUrl } from "@/lib/share-card";
 import { DEFAULT_NAME, plainText } from "@/lib/site";
-import { client } from "@/sanity/lib/client";
+import { fetchPublished } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
 
 export const alt = "Recent photos on a strip of film";
@@ -16,7 +16,7 @@ const PHOTO_COUNT = 6;
 const PHOTO_WIDTH = 800;
 
 export default async function GalleryImage() {
-  const home = await client.fetch(HOME_PAGE_QUERY);
+  const home = await fetchPublished(HOME_PAGE_QUERY);
   const { gallery } = getSections(home);
   if (!gallery) notFound();
 

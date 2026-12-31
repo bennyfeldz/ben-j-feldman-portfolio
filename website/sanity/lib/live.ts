@@ -8,3 +8,7 @@ export const { sanityFetch, SanityLive } = defineLive({
   serverToken: token,
   browserToken: token,
 });
+
+/** Fetches published content only, and refreshes when new changes are published. */
+export const fetchPublished = async <const Query extends string>(query: Query) =>
+  (await sanityFetch({ query, perspective: "published", stega: false })).data;

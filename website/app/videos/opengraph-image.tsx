@@ -5,7 +5,7 @@ import { getSections } from "@/lib/sections";
 import { CARD_SIZE, filmCard } from "@/lib/share-card";
 import { DEFAULT_NAME, plainText } from "@/lib/site";
 import { videoStill } from "@/lib/video-still";
-import { client } from "@/sanity/lib/client";
+import { fetchPublished } from "@/sanity/lib/live";
 import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
 
 export const alt = "The latest videos on a strip of film";
@@ -16,7 +16,7 @@ export const revalidate = 3600;
 const VIDEO_COUNT = 3;
 
 export default async function VideosImage() {
-  const home = await client.fetch(HOME_PAGE_QUERY);
+  const home = await fetchPublished(HOME_PAGE_QUERY);
   const { videos } = getSections(home);
   if (!videos) notFound();
 

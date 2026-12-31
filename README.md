@@ -26,7 +26,8 @@ The **Media** tab shows every photo and file you've uploaded.
 
 Reels, photos and links appear once they're filled in.
 
-The picture shown when someone shares a link is made for you, and updates within about an hour of a change. To use your
+The picture shown when someone shares a link is made for you, and updates after you publish a change. Apps may keep
+showing the old one for a while. To use your
 own for the home page, add it under **Google and link previews** in **Contact and links**.
 
 ## Running It Locally
