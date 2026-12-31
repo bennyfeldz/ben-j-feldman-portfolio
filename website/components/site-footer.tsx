@@ -1,7 +1,6 @@
-import Link from "next/link";
-
 import { AgencyName, type Agency } from "@/components/agency-name";
 import { Logo } from "@/components/logo";
+import { PageLink } from "@/components/page-link";
 
 type SocialLink = { _key: string; label?: string | null; url?: string | null };
 type Props = {
@@ -26,9 +25,9 @@ export function SiteFooter({ name, contactLink, agency, socialLinks }: Props) {
           <ul className="grid grid-cols-2 gap-x-8 gap-y-1 md:flex md:flex-wrap lg:justify-end">
             {contactLink && (
               <li>
-                <Link href={contactLink.href} className={LINK}>
+                <PageLink href={contactLink.href} className={LINK}>
                   {contactLink.label}
-                </Link>
+                </PageLink>
               </li>
             )}
             {links.map(({ _key, label, url }) => (

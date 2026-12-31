@@ -1,4 +1,4 @@
-import { HomeLink } from "@/components/home-link";
+import { PageLink } from "@/components/page-link";
 import { initials } from "@/lib/site";
 
 type Props = { name: string; className?: string };
@@ -10,7 +10,8 @@ export function Logo({ name, className = "" }: Props) {
   const letters = initials(name);
 
   return (
-    <HomeLink
+    <PageLink
+      href="/"
       aria-label={`${letters === name ? name : `${letters}, ${name}`}, home page`}
       className={`group relative font-display text-5xl leading-none ${className}`}
     >
@@ -29,6 +30,6 @@ export function Logo({ name, className = "" }: Props) {
           <span className="absolute inset-y-0 right-1.5 w-2.5 film-holes-down" />
         </span>
       </span>
-    </HomeLink>
+    </PageLink>
   );
 }

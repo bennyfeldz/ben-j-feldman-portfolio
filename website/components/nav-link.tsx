@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+import { PageLink } from "@/components/page-link";
 
 type Props = { href: string; className: string; onClick?: () => void; children: React.ReactNode };
 
@@ -10,13 +11,13 @@ export function NavLink({ href, className, onClick, children }: Props) {
   const isCurrent = usePathname() === href;
 
   return (
-    <Link
+    <PageLink
       href={href}
       onClick={onClick}
       aria-current={isCurrent ? "page" : undefined}
       className={`${className} hover:underline aria-[current=page]:underline`}
     >
       {children}
-    </Link>
+    </PageLink>
   );
 }
