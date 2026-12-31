@@ -13,7 +13,7 @@ export function Logo({ name, className = "" }: Props) {
     <PageLink
       href="/"
       aria-label={`${letters === name ? name : `${letters}, ${name}`}, home page`}
-      className={`group relative font-display text-5xl leading-none ${className}`}
+      className={`group relative font-display text-5xl leading-none select-none ${className}`}
     >
       {letters}
       <span

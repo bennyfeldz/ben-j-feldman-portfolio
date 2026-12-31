@@ -15,7 +15,7 @@ export function NavLink({ href, className, onClick, children }: Props) {
       href={href}
       onClick={onClick}
       aria-current={isCurrent ? "page" : undefined}
-      className={`${className} hover:underline aria-[current=page]:underline`}
+      className={`${className} select-none hover:underline aria-[current=page]:underline`}
     >
       {children}
     </PageLink>

@@ -56,7 +56,7 @@ export default async function ResumePage() {
         <h1 className="font-display text-7xl leading-none sm:text-8xl">Resume</h1>
         <a
           href={resume.downloadUrl}
-          className="inline-flex min-h-12 items-center gap-3 border-2 border-sky bg-sky px-6 py-2 text-lg font-semibold text-on-block transition-colors hover:border-ink hover:bg-ink hover:text-page"
+          className="inline-flex min-h-12 items-center gap-3 border-2 border-sky bg-sky px-6 py-2 text-lg font-semibold text-on-block transition-colors select-none hover:border-ink hover:bg-ink hover:text-page"
         >
           <Download aria-hidden className="size-5" />
           Download PDF

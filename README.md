@@ -91,7 +91,9 @@ the live site deploys, the Studio is updated too. Preview deploys leave it alone
    site's address, not localhost, and `NEXT_PUBLIC_SANITY_STUDIO_URL` to the Studio's.
 3. Create a Deploy Studio token at https://sanity.io/manage and add it as `SANITY_AUTH_TOKEN`, for Production only.
 4. Add the site's address to the CORS origins at https://sanity.io/manage, without allowing credentials.
-5. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`.
+5. To count visitors, add a [Google Analytics](https://analytics.google.com) measurement ID as
+   `NEXT_PUBLIC_GA_MEASUREMENT_ID`, for Production only.
+6. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`.
 
 > [!WARNING]
 > If you publish the Studio by hand, include the site's address. Otherwise **Edit website** opens localhost for everyone.

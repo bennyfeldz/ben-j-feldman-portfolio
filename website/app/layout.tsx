@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { draftMode } from "next/headers";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { VisualEditing } from "next-sanity/visual-editing";
 
 import "./globals.css";
@@ -19,6 +20,8 @@ import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
 const sofia = Sofia_Sans_Extra_Condensed({ weight: "800", subsets: ["latin"], variable: "--font-sofia" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
+const ANALYTICS_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { data: home } = await sanityFetch({ query: HOME_PAGE_QUERY, stega: false });
@@ -67,6 +70,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
         <SanityLive />
         {isDraftMode && <VisualEditing />}
+        {ANALYTICS_ID && !isDraftMode && <GoogleAnalytics gaId={ANALYTICS_ID} />}
       </body>
     </html>
   );

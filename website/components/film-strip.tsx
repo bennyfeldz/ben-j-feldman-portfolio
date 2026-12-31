@@ -41,7 +41,7 @@ export function FilmStrip({ photos, label }: Props) {
   ));
 
   return (
-    <Link href="/gallery" className="group relative mx-[calc(50%-50vw)] block overflow-hidden">
+    <Link href="/gallery" className="group relative mx-[calc(50%-50vw)] block overflow-hidden select-none">
       <div
         style={{ animationDuration: `${length * SECONDS_PER_LENGTH}s` }}
         className="flex w-max animate-film group-hover:paused group-focus-visible:paused motion-reduce:animate-none"
