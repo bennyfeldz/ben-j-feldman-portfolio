@@ -57,6 +57,8 @@ export const HOME_PAGE_QUERY = defineQuery(`
       role,
       format,
       company,
+      location,
+      director,
       month,
       year,
       photos[]{${PHOTO_FIELDS}}
@@ -71,6 +73,8 @@ export const CREDITS_QUERY = defineQuery(`
     title,
     role,
     format,
-    company
+    company,
+    location,
+    director
   }
 `);

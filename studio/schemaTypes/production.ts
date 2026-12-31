@@ -38,10 +38,12 @@ export const production = defineType({
     defineField({ name: "role", title: "Your role", type: "string" }),
     defineField({
       name: "company",
-      title: "Location",
+      title: "Company",
       type: "string",
-      description: "The theatre company, school or program.",
+      description: "The theatre company, school or studio.",
     }),
+    defineField({ name: "location", title: "Location", type: "string", description: "The theatre or city." }),
+    defineField({ name: "director", title: "Director", type: "string" }),
     defineField({
       name: "month",
       title: "Month",

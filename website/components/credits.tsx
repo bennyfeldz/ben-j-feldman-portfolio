@@ -34,7 +34,7 @@ export function Credits({ credits }: { credits: Credit[] }) {
         <section key={heading}>
           <h2 className="font-display text-5xl leading-none">{heading}</h2>
           <ul className={`mt-5 grid gap-x-16 gap-y-4 text-lg leading-snug ${isSingle ? "md:grid-cols-2" : ""}`}>
-            {credits.map(({ _id, title, role, company }) => (
+            {credits.map(({ _id, title, role, company, location, director }) => (
               <li key={_id}>
                 <p className="flex flex-wrap items-baseline gap-x-2">
                   <span className="font-semibold">{title}</span>
@@ -46,7 +46,8 @@ export function Credits({ credits }: { credits: Credit[] }) {
                     </>
                   )}
                 </p>
-                {company && <p className="text-base">{company}</p>}
+                {(location || company) && <p className="text-base">{[location, company].filter(Boolean).join(", ")}</p>}
+                {director && <p className="text-base">Directed by {director}</p>}
               </li>
             ))}
           </ul>

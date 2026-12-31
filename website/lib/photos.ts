@@ -27,10 +27,21 @@ export type Photo = {
   editTarget?: string;
 };
 
-function toProduction({ _id: id, title, role, format, company, month, year }: SanityShow): Production {
+function toProduction({
+  _id: id,
+  title,
+  role,
+  format,
+  company,
+  location,
+  director,
+  month,
+  year,
+}: SanityShow): Production {
   const lines = [
     [role, format],
-    [company, monthAndYear(month, year)],
+    [director && `Directed by ${director}`],
+    [location, company, monthAndYear(month, year)],
   ];
   return { id, title, details: lines.map((line) => line.filter(Boolean).join(", ")).filter(Boolean) };
 }

@@ -108,6 +108,8 @@ export type Production = {
     "Film" | "Short Film" | "Student Film" | "Stage Production" | "TV" | "Web Series" | "Commercial" | "Music Video";
   role?: string;
   company?: string;
+  location?: string;
+  director?: string;
   month?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
   year?: number;
   photos?: Array<{
@@ -372,7 +374,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    galleryLinkLabel,    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},    "gallery": *[_type == "gallery"][0]{      _updatedAt,      heading,      photos[]{  _key,  alt,  asset,  crop,  hotspot,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "preview": asset->metadata.lqip}    },    "shows": *[_type == "production" && defined(title) && count(photos) > 0] | order(year desc, month desc, title asc){      _id,      _updatedAt,      title,      role,      format,      company,      month,      year,      photos[]{  _key,  alt,  asset,  crop,  hotspot,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "preview": asset->metadata.lqip}    }  }
+// Query: *[_type == "homePage"][0]{    _updatedAt,    name,    headshot,    "headshotPreview": headshot.asset->metadata.lqip,    tagline,    intro,    contactLabel,    resumeLabel,    demoReel{heading, url, cover},    voiceoverReel{heading, url, cover},    galleryLinkLabel,    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},    "gallery": *[_type == "gallery"][0]{      _updatedAt,      heading,      photos[]{  _key,  alt,  asset,  crop,  hotspot,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "preview": asset->metadata.lqip}    },    "shows": *[_type == "production" && defined(title) && count(photos) > 0] | order(year desc, month desc, title asc){      _id,      _updatedAt,      title,      role,      format,      company,      location,      director,      month,      year,      photos[]{  _key,  alt,  asset,  crop,  hotspot,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "preview": asset->metadata.lqip}    }  }
 export type HOME_PAGE_QUERY_RESULT = {
   _updatedAt: string;
   name: string | null;
@@ -445,6 +447,8 @@ export type HOME_PAGE_QUERY_RESULT = {
       | "Web Series"
       | null;
     company: string | null;
+    location: string | null;
+    director: string | null;
     month: 1 | 10 | 11 | 12 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;
     year: number | null;
     photos: Array<{
@@ -461,7 +465,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 
 // Source: ../website/sanity/lib/queries.ts
 // Variable: CREDITS_QUERY
-// Query: *[_type == "production" && defined(title)] | order(year desc, month desc, title asc){    _id,    _updatedAt,    title,    role,    format,    company  }
+// Query: *[_type == "production" && defined(title)] | order(year desc, month desc, title asc){    _id,    _updatedAt,    title,    role,    format,    company,    location,    director  }
 export type CREDITS_QUERY_RESULT = Array<{
   _id: string;
   _updatedAt: string;
@@ -478,14 +482,16 @@ export type CREDITS_QUERY_RESULT = Array<{
     | "Web Series"
     | null;
   company: string | null;
+  location: string | null;
+  director: string | null;
 }>;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_type == "siteSettings"][0]{\n    _updatedAt,\n    email,\n    phone,\n    agency{name, url, email},\n    contactHeading,\n    contactIntro,\n    "resumeUrl": resume.asset->url,\n    socialLinks[]{_key, label, url},\n    searchTitle,\n    searchDescription,\n    shareImage,\n    otherNames,\n    birthplace,\n    basedIn,\n    school,\n    otherProfiles\n  }\n': SITE_SETTINGS_QUERY_RESULT;
-    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n  _key,\n  alt,\n  asset,\n  crop,\n  hotspot,\n  "aspectRatio": asset->metadata.dimensions.aspectRatio,\n  "preview": asset->metadata.lqip\n}\n    },\n    "shows": *[_type == "production" && defined(title) && count(photos) > 0] | order(year desc, month desc, title asc){\n      _id,\n      _updatedAt,\n      title,\n      role,\n      format,\n      company,\n      month,\n      year,\n      photos[]{\n  _key,\n  alt,\n  asset,\n  crop,\n  hotspot,\n  "aspectRatio": asset->metadata.dimensions.aspectRatio,\n  "preview": asset->metadata.lqip\n}\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
-    '\n  *[_type == "production" && defined(title)] | order(year desc, month desc, title asc){\n    _id,\n    _updatedAt,\n    title,\n    role,\n    format,\n    company\n  }\n': CREDITS_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    name,\n    headshot,\n    "headshotPreview": headshot.asset->metadata.lqip,\n    tagline,\n    intro,\n    contactLabel,\n    resumeLabel,\n    demoReel{heading, url, cover},\n    voiceoverReel{heading, url, cover},\n    galleryLinkLabel,\n    "videos": *[_type == "videos"][0]{_updatedAt, channel, heading},\n    "gallery": *[_type == "gallery"][0]{\n      _updatedAt,\n      heading,\n      photos[]{\n  _key,\n  alt,\n  asset,\n  crop,\n  hotspot,\n  "aspectRatio": asset->metadata.dimensions.aspectRatio,\n  "preview": asset->metadata.lqip\n}\n    },\n    "shows": *[_type == "production" && defined(title) && count(photos) > 0] | order(year desc, month desc, title asc){\n      _id,\n      _updatedAt,\n      title,\n      role,\n      format,\n      company,\n      location,\n      director,\n      month,\n      year,\n      photos[]{\n  _key,\n  alt,\n  asset,\n  crop,\n  hotspot,\n  "aspectRatio": asset->metadata.dimensions.aspectRatio,\n  "preview": asset->metadata.lqip\n}\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "production" && defined(title)] | order(year desc, month desc, title asc){\n    _id,\n    _updatedAt,\n    title,\n    role,\n    format,\n    company,\n    location,\n    director\n  }\n': CREDITS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
